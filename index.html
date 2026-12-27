@@ -966,14 +966,11 @@
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 3px 10px rgba(0,0,0,0.42);
     }
     .chess-piece-svg {
-      width: 88%;
-      height: 88%;
+      width: 90%;
+      height: 90%;
       display: block;
-      position: relative;
-      z-index: 2;
       pointer-events: none;
-      will-change: transform;
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.34));
+      filter: drop-shadow(0 2.5px 2.5px rgba(0, 0, 0, 0.34));
     }
     .piece-gliding {
       z-index: 9 !important;
@@ -1043,11 +1040,138 @@
       justify-content: center;
       cursor: pointer;
     }
-    .sq-light { background: #ebecd0; }
-    .sq-dark { background: #739552; }
-    .sq-last-light { background: #f5f682; }
-    .sq-last-dark { background: #b9ca43; }
-    .sq-selected { box-shadow: inset 0 0 0 3px #f6f669; }
+    .sq-light { background: #eeeed2; }
+    .sq-dark { background: #769656; }
+    .sq-last-light { background: #f6f669; }
+    .sq-last-dark { background: #baca2b; }
+    .sq-selected { box-shadow: inset 0 0 0 3px rgba(255, 245, 110, 0.95); }
+    .board-pieces-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      overflow: hidden;
+    }
+    .board-overlay-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+    }
+    .piece-slot {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 12.5%;
+      height: 12.5%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+      pointer-events: none;
+    }
+    .piece-slot.gliding {
+      z-index: 12;
+      transition: transform 205ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sq-badge-slot {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 12.5%;
+      height: 12.5%;
+      pointer-events: none;
+    }
+    .mobile-move-ribbon {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 6px;
+      border-radius: 12px;
+      background: rgba(16, 15, 14, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .mobile-move-ribbon::-webkit-scrollbar { display: none; }
+    .mobile-move-ribbon .review-move-pill {
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 4px 8px;
+      font-size: 11px;
+    }
+    /* ==================== STYLISH PRO TRANSPORT CONTROLS ==================== */
+    .rev-transport-dock {
+      display: grid;
+      grid-template-columns: 0.82fr 1.28fr 1.15fr 1.28fr 0.82fr;
+      gap: 7px;
+      padding: 6px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(28, 26, 24, 0.82) 0%, rgba(14, 13, 12, 0.92) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 24px rgba(0, 0, 0, 0.44);
+    }
+    .rev-nav-btn {
+      position: relative;
+      height: 46px;
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      color: var(--ivory);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 3px 10px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.13s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+    .rev-nav-btn:hover {
+      border-color: rgba(212, 175, 112, 0.48);
+      background: linear-gradient(180deg, rgba(212, 175, 112, 0.18) 0%, rgba(212, 175, 112, 0.05) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 4px 14px rgba(212, 175, 112, 0.16);
+    }
+    .rev-nav-btn:active {
+      transform: scale(0.93);
+    }
+    .rev-nav-step {
+      background: linear-gradient(180deg, rgba(212, 175, 112, 0.16) 0%, rgba(36, 31, 24, 0.72) 100%);
+      border-color: rgba(212, 175, 112, 0.28);
+      color: #f9eed7;
+    }
+    .rev-nav-play {
+      background: linear-gradient(145deg, #e7c682 0%, #c59b52 55%, #9f7734 100%);
+      border: 1px solid rgba(255, 240, 200, 0.55);
+      color: #171410;
+      font-weight: 700;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 6px 18px rgba(212, 175, 112, 0.32);
+    }
+    .rev-nav-play:hover {
+      background: linear-gradient(145deg, #f1d494 0%, #d3aa5f 55%, #b1863d 100%);
+      border-color: rgba(255, 246, 220, 0.8);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 8px 22px rgba(212, 175, 112, 0.44);
+    }
+    .rev-nav-play.is-playing {
+      background: linear-gradient(145deg, #ef5b55 0%, #c8332f 100%);
+      border-color: rgba(255, 195, 190, 0.5);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 6px 18px rgba(202, 52, 49, 0.38);
+    }
+    .rev-nav-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .rev-nav-step svg {
+      width: 20px;
+      height: 20px;
+    }
     .sq-coord-rank {
       position: absolute;
       top: 2px;
@@ -1920,8 +2044,19 @@
 
       <!-- Analysis Workspace (Large Board Left 7 cols, Fancy Review Right 5 cols) -->
       <div id="reviewWorkspace" class="hidden grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Left: Big Classy Board + Live Eval Bar + What-If Controls -->
-        <div class="lg:col-span-7 luxury-panel glass-panel rounded-3xl p-4 sm:p-5 flex flex-col gap-3">
+        <!-- Left: Big Classy Board + Live Eval Bar + Compact Mobile Coach Strip & Move Ribbon -->
+        <div class="lg:col-span-7 luxury-panel glass-panel rounded-3xl p-3 sm:p-5 flex flex-col gap-2.5 sm:gap-3">
+          <!-- Compact Mobile Live Coach Strip (visible on phone right above board — zero scrolling needed!) -->
+          <div id="revMobileCoachStrip" class="lg:hidden rounded-xl glass-pill px-3 py-2 flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span id="revMobBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--gold)]/20 text-[var(--gold-bright)] shrink-0">START</span>
+                <span id="revMobTitle" class="font-semibold text-xs text-[var(--ivory)] truncate">Starting Position</span>
+              </div>
+              <span id="revMobEval" class="font-clock text-[11px] font-bold text-[var(--gold-bright)] shrink-0">+0.3</span>
+            </div>
+            <p id="revMobCoach" class="text-[11px] text-[var(--text-secondary)] truncate">Swipe board or tap arrows to review moves smoothly.</p>
+          </div>
           <!-- Top Player Bar + Captured Material -->
           <div class="flex items-center justify-between text-xs px-1 gap-2">
             <div class="flex items-center gap-2 min-w-0">
@@ -1933,6 +2068,20 @@
           </div>
 
           <!-- Big Board + Chess.com Eval Bar -->
+          <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+            <defs>
+              <linearGradient id="shelbyPieceGradW" x1="15%" y1="10%" x2="85%" y2="95%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="58%" stop-color="#f5f2ea"/>
+                <stop offset="100%" stop-color="#d8d2c5"/>
+              </linearGradient>
+              <linearGradient id="shelbyPieceGradB" x1="15%" y1="10%" x2="85%" y2="95%">
+                <stop offset="0%" stop-color="#64605b"/>
+                <stop offset="48%" stop-color="#3a3734"/>
+                <stop offset="100%" stop-color="#191816"/>
+              </linearGradient>
+            </defs>
+          </svg>
           <div class="review-board-wrap">
             <div class="eval-bar-outer" title="Live Stockfish Evaluation">
               <div id="evalBarTopLbl" class="eval-bar-label top-0 text-white"></div>
@@ -1967,13 +2116,29 @@
             </div>
           </div>
 
-          <!-- Move Navigation Buttons -->
-          <div class="grid grid-cols-5 gap-2">
-            <button id="revFirstBtn" class="btn-luxury py-2.5 text-sm font-clock" title="Start">&laquo;</button>
-            <button id="revPrevBtn" class="btn-luxury py-2.5 text-sm font-clock" title="Previous">&lsaquo;</button>
-            <button id="revAutoPlayBtn" class="btn-luxury py-2.5 text-xs font-medium" title="Auto Play">Play</button>
-            <button id="revNextBtn" class="btn-luxury py-2.5 text-sm font-clock" title="Next">&rsaquo;</button>
-            <button id="revLastBtn" class="btn-luxury py-2.5 text-sm font-clock" title="End">&raquo;</button>
+          <!-- Horizontal Scrollable Move Ribbon (Accessible right below board on phone — never scrolls page!) -->
+          <div id="revMobileMoveRibbon" class="mobile-move-ribbon" aria-label="Move list"></div>
+
+          <!-- Stylish Pro Transport Deck -->
+          <div class="rev-transport-dock" role="toolbar" aria-label="Move navigation">
+            <button id="revFirstBtn" class="rev-nav-btn" title="First Move" aria-label="First Move">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6v12"/><path d="M18 6l-8 6 8 6V6z" fill="currentColor" stroke="none"/></svg>
+            </button>
+            <button id="revPrevBtn" class="rev-nav-btn rev-nav-step" title="Previous Move" aria-label="Previous Move">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              <span class="hidden sm:inline text-[11px] font-semibold tracking-wide">Back</span>
+            </button>
+            <button id="revAutoPlayBtn" class="rev-nav-btn rev-nav-play" title="Auto Play" aria-label="Auto Play">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              <span class="text-[11px] tracking-wide">Play</span>
+            </button>
+            <button id="revNextBtn" class="rev-nav-btn rev-nav-step" title="Next Move" aria-label="Next Move">
+              <span class="hidden sm:inline text-[11px] font-semibold tracking-wide">Next</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+            <button id="revLastBtn" class="rev-nav-btn" title="Last Move" aria-label="Last Move">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6v12"/><path d="M6 6l8 6-8 6V6z" fill="currentColor" stroke="none"/></svg>
+            </button>
           </div>
         </div>
 
@@ -4684,28 +4849,28 @@
         return html;
       },
       _buildPieceSvg(color, type) {
-        const fill = color === "w" ? "#ffffff" : "#4b4846";
-        const stroke = color === "w" ? "#262421" : "#181715";
-        const hi = color === "w" ? "#e4e3df" : "#2f2d2b";
-        const inner = color === "w" ? "#262421" : "#c7c5c2";
-        const base = `<svg viewBox="0 0 45 45" class="chess-piece-svg" aria-hidden="true">`;
-        const sw = `stroke="${stroke}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"`;
+        const fill = color === "w" ? "url(#shelbyPieceGradW)" : "url(#shelbyPieceGradB)";
+        const stroke = color === "w" ? "#1f1d1a" : "#11100f";
+        const hi = color === "w" ? "#ffffff" : "#8c867f";
+        const inner = color === "w" ? "#292622" : "#d9d5ce";
+        const base = `<svg viewBox="0 0 45 45" shape-rendering="geometricPrecision" class="chess-piece-svg" aria-hidden="true">`;
+        const sw = `stroke="${stroke}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"`;
         if (type === "p") {
-          return `${base}<path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="${fill}" ${sw}/><path d="M12.5 37.5h20" stroke="${hi}" stroke-width="2" stroke-linecap="round"/></svg>`;
+          return `${base}<path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="${fill}" ${sw}/><path d="M13.5 36.8h18" stroke="${hi}" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round"/></svg>`;
         }
         if (type === "r") {
-          return `${base}<g fill="${fill}" ${sw}><path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5"/><path d="M34 14l-3 3H14l-3-3"/><path d="M31 17v12.5H14V17"/><path d="M31 29.5l1.5 2.5h-20l1.5-2.5"/></g></svg>`;
+          return `${base}<g fill="${fill}" ${sw}><path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5"/><path d="M34 14l-3 3H14l-3-3"/><path d="M31 17v12.5H14V17"/><path d="M31 29.5l1.5 2.5h-20l1.5-2.5"/></g><path d="M14.5 19h16M13.5 34h18" stroke="${hi}" stroke-opacity="0.38" stroke-width="1.2" stroke-linecap="round"/></svg>`;
         }
         if (type === "n") {
-          return `${base}<g fill="${fill}" ${sw}><path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21"/><path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3"/></g><circle cx="15" cy="15.5" r="1.2" fill="${inner}"/></svg>`;
+          return `${base}<g fill="${fill}" ${sw}><path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21"/><path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3"/></g><circle cx="15" cy="15.5" r="1.25" fill="${inner}"/><path d="M24.5 13c5.5 2 9.5 7.5 10.2 19" fill="none" stroke="${hi}" stroke-opacity="0.36" stroke-width="1.35" stroke-linecap="round"/></svg>`;
         }
         if (type === "b") {
-          return `${base}<g fill="${fill}" ${sw}><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><circle cx="22.5" cy="8" r="2.5"/></g><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" stroke="${inner}" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+          return `${base}<g fill="${fill}" ${sw}><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><circle cx="22.5" cy="8" r="2.5"/></g><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" stroke="${inner}" stroke-width="1.55" stroke-linecap="round"/></svg>`;
         }
         if (type === "q") {
-          return `${base}<g fill="${fill}" ${sw}><circle cx="6" cy="12" r="2.5"/><circle cx="14" cy="9" r="2.5"/><circle cx="22.5" cy="8" r="2.5"/><circle cx="31" cy="9" r="2.5"/><circle cx="39" cy="12" r="2.5"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26z"/><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z"/></g><path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0" fill="none" stroke="${inner}" stroke-width="1.5"/></svg>`;
+          return `${base}<g fill="${fill}" ${sw}><circle cx="6" cy="12" r="2.4"/><circle cx="14" cy="9" r="2.4"/><circle cx="22.5" cy="8" r="2.4"/><circle cx="31" cy="9" r="2.4"/><circle cx="39" cy="12" r="2.4"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26z"/><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z"/></g><path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0" fill="none" stroke="${inner}" stroke-width="1.45"/></svg>`;
         }
-        return `${base}<g fill="${fill}" ${sw}><path d="M22.5 11.63V6M20 8h5" fill="none"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z"/></g><path d="M11.5 30c5.5-3 15.5-3 21 0M11.5 33.5c5.5-3 15.5-3 21 0M11.5 37c5.5-3 15.5-3 21 0" fill="none" stroke="${inner}" stroke-width="1.5"/></svg>`;
+        return `${base}<g fill="${fill}" ${sw}><path d="M22.5 11.63V6M20 8h5" fill="none"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z"/></g><path d="M11.5 30c5.5-3 15.5-3 21 0M11.5 33.5c5.5-3 15.5-3 21 0M11.5 37c5.5-3 15.5-3 21 0" fill="none" stroke="${inner}" stroke-width="1.45"/></svg>`;
       },
 
       sfBlobUrl: null,
@@ -4766,12 +4931,16 @@
           document.getElementById("reviewPgnFile").click();
         });
         document.getElementById("reviewPgnFile").addEventListener("change", async (e) => {
-          const file = e.target.files && e.target.files[0];
-          e.target.value = "";
-          if (!file) return;
-          const txt = await file.text();
-          document.getElementById("reviewPgnInput").value = txt;
-          this.analyzePgn(txt);
+          try {
+            const file = e.target.files && e.target.files[0];
+            e.target.value = "";
+            if (!file) return;
+            const txt = await file.text();
+            document.getElementById("reviewPgnInput").value = txt;
+            this.analyzePgn(txt);
+          } catch (err) {
+            UIModule.showBanner("File Read Error", "Could not read that PGN file. Try pasting the PGN text directly.", "amber");
+          }
         });
         document.getElementById("reviewSamplePgnBtn").addEventListener("click", () => {
           document.getElementById("reviewPgnInput").value = this.SAMPLE_PGN;
@@ -5654,10 +5823,11 @@
         });
 
         let prevMoveCls = null;
+        const fallbackNeutral = { whiteCp: 0, whiteMate: null, winPctWhite: 50, bestUci: "", pv1San: "", pv2San: "", pv2WinWhite: null };
         for (let i = 1; i < positions.length; i++) {
           const pos = positions[i];
-          const prevEv = evals[i - 1];
-          const currEv = evals[i];
+          const prevEv = evals[i - 1] || fallbackNeutral;
+          const currEv = evals[i] || prevEv;
           const isBook = this.isBookPrefix(pos.sanPrefix);
           const pElo = pos.move.color === "w" ? headers.WhiteElo : headers.BlackElo;
           const { cls, winLoss, acc } = this.classifyMove(
@@ -5836,9 +6006,10 @@
 
       renderMovesList() {
         const list = document.getElementById("revMovesList");
+        const ribbon = document.getElementById("revMobileMoveRibbon");
         list.innerHTML = "";
-        this.currentGame.plies.forEach((p, idx) => {
-          if (idx === 0) return;
+        if (ribbon) ribbon.innerHTML = "";
+        const makePill = (p, idx) => {
           const num = Math.ceil(idx / 2);
           const prefix = p.move.color === "w" ? (num + ". ") : "";
           const info = this.CLASSES[p.cls] || this.CLASSES.good;
@@ -5850,7 +6021,12 @@
             this.exitExploreMode(false);
             this.goToPly(idx);
           });
-          list.appendChild(pill);
+          return pill;
+        };
+        this.currentGame.plies.forEach((p, idx) => {
+          if (idx === 0) return;
+          list.appendChild(makePill(p, idx));
+          if (ribbon) ribbon.appendChild(makePill(p, idx));
         });
       },
 
@@ -5975,20 +6151,120 @@
           cursor.setAttribute("x2", cx);
         }
 
-        document.querySelectorAll("#revMovesList .review-move-pill").forEach(el => {
-          const isAct = Number(el.dataset.ply) === this.currentPly;
-          el.classList.toggle("active-ply", isAct);
-          if (isAct) el.scrollIntoView({ block: "nearest", inline: "nearest" });
-        });
+        // Sync compact mobile coach strip right above the board (zero scrolling needed on phone!)
+        const mobBadge = document.getElementById("revMobBadge");
+        const mobTitle = document.getElementById("revMobTitle");
+        const mobCoach = document.getElementById("revMobCoach");
+        const mobEval = document.getElementById("revMobEval");
+        if (mobBadge) {
+          mobBadge.textContent = badgeEl.textContent;
+          mobBadge.style.background = badgeEl.style.background;
+          mobBadge.style.color = badgeEl.style.color;
+        }
+        if (mobTitle) mobTitle.textContent = titleEl.textContent;
+        if (mobCoach) mobCoach.textContent = p.coach;
+        if (mobEval) mobEval.textContent = this.formatEvalText(p.eval);
 
+        // Highlight active move pill & scroll ONLY inside its own container (NEVER scrolls the phone page!)
+        const listEl = document.getElementById("revMovesList");
+        if (listEl) {
+          listEl.querySelectorAll(".review-move-pill").forEach(el => {
+            const isAct = Number(el.dataset.ply) === this.currentPly;
+            el.classList.toggle("active-ply", isAct);
+            if (isAct) {
+              const targetTop = el.offsetTop - listEl.clientHeight / 2 + el.offsetHeight / 2;
+              listEl.scrollTop = Math.max(0, targetTop);
+            }
+          });
+        }
+        const ribbonEl = document.getElementById("revMobileMoveRibbon");
+        if (ribbonEl) {
+          ribbonEl.querySelectorAll(".review-move-pill").forEach(el => {
+            const isAct = Number(el.dataset.ply) === this.currentPly;
+            el.classList.toggle("active-ply", isAct);
+            if (isAct) {
+              const targetLeft = el.offsetLeft - ribbonEl.clientWidth / 2 + el.offsetWidth / 2;
+              ribbonEl.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+            }
+          });
+        }
+
+        const atStart = this.currentPly <= 0;
+        const atEnd = this.currentPly >= total;
+        const bFirst = document.getElementById("revFirstBtn");
+        const bPrev = document.getElementById("revPrevBtn");
+        const bNext = document.getElementById("revNextBtn");
+        const bLast = document.getElementById("revLastBtn");
+        if (bFirst) bFirst.style.opacity = atStart ? "0.42" : "1";
+        if (bPrev) bPrev.style.opacity = atStart ? "0.42" : "1";
+        if (bNext) bNext.style.opacity = atEnd ? "0.42" : "1";
+        if (bLast) bLast.style.opacity = atEnd ? "0.42" : "1";
         this.renderBoardGrid(p, animMove);
       },
 
-      renderBoardGrid(plyObj, animMove = null) {
+      _boardDomReady: false,
+      _boardCells: [],
+      _piecesLayer: null,
+      _overlayLayer: null,
+
+      ensureBoardDom() {
         const grid = document.getElementById("reviewBoardGrid");
+        if (!grid) return null;
+        if (this._boardDomReady && this._boardCells.length === 64 && grid.contains(this._piecesLayer)) {
+          return grid;
+        }
+        grid.innerHTML = "";
+        this._boardCells = [];
+        for (let i = 0; i < 64; i++) {
+          const cell = document.createElement("div");
+          cell.className = "sq-cell";
+          const rk = document.createElement("span");
+          rk.className = "sq-coord-rank hidden";
+          const fl = document.createElement("span");
+          fl.className = "sq-coord-file hidden";
+          cell.appendChild(rk);
+          cell.appendChild(fl);
+          cell.addEventListener("click", () => {
+            if (cell.dataset.sq) this.handleSquareClick(cell.dataset.sq);
+          });
+          grid.appendChild(cell);
+          this._boardCells.push({ cell, rk, fl });
+        }
+        const pLayer = document.createElement("div");
+        pLayer.className = "board-pieces-layer";
+        const oLayer = document.createElement("div");
+        oLayer.className = "board-overlay-layer";
+        grid.appendChild(pLayer);
+        grid.appendChild(oLayer);
+        this._piecesLayer = pLayer;
+        this._overlayLayer = oLayer;
+
+        // Native mobile swipe-left / swipe-right on the board to step moves smoothly
+        let touchStartX = 0, touchStartY = 0;
+        grid.addEventListener("touchstart", (e) => {
+          if (!e.touches || e.touches.length !== 1) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        grid.addEventListener("touchend", (e) => {
+          if (!e.changedTouches || e.changedTouches.length !== 1 || this.selectedSq || this.retryMode || this.exploreMode) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+            if (dx < 0) this.goToPly(this.currentPly + 1);
+            else this.goToPly(this.currentPly - 1);
+          }
+        }, { passive: true });
+
+        this._boardDomReady = true;
+        return grid;
+      },
+
+      renderBoardGrid(plyObj, animMove = null) {
+        const grid = this.ensureBoardDom();
+        if (!grid) return;
         const chess = new window.Chess(plyObj.fen);
         const board = chess.board();
-        grid.innerHTML = "";
 
         const files = ["a","b","c","d","e","f","g","h"];
         const rows = this.flipped ? [7,6,5,4,3,2,1,0] : [0,1,2,3,4,5,6,7];
@@ -5998,7 +6274,6 @@
         const lastTo = plyObj.move ? plyObj.move.to : null;
         const clsInfo = plyObj.cls ? this.CLASSES[plyObj.cls] : null;
 
-        // Compute legal target squares when a piece is selected (for What-If exploration or Retry drill)
         const legalTargets = new Map();
         if (this.selectedSq) {
           chess.moves({ square: this.selectedSq, verbose: true }).forEach(m => {
@@ -6006,54 +6281,108 @@
           });
         }
 
-        rows.forEach((r, rIdx) => {
-          cols.forEach((c, cIdx) => {
+        // 1. Update persistent 64 square classes in place (ZERO DOM destruction/recreation!)
+        let idx = 0;
+        for (let rIdx = 0; rIdx < 8; rIdx++) {
+          const r = rows[rIdx];
+          for (let cIdx = 0; cIdx < 8; cIdx++) {
+            const c = cols[cIdx];
             const sq = files[c] + (8 - r);
             const isLight = (r + c) % 2 === 0;
             const isLast = sq === lastFrom || sq === lastTo;
-            const cell = document.createElement("div");
-            cell.className = "sq-cell " + (isLast ? (isLight ? "sq-last-light" : "sq-last-dark") : (isLight ? "sq-light" : "sq-dark"));
-            if (this.selectedSq === sq) cell.classList.add("sq-selected");
-            if (legalTargets.has(sq)) {
-              cell.classList.add(legalTargets.get(sq) ? "sq-legal-capture" : "sq-legal-dot");
-            }
+            const entry = this._boardCells[idx++];
+            const cell = entry.cell;
             cell.dataset.sq = sq;
+            let clsName = "sq-cell " + (isLast ? (isLight ? "sq-last-light" : "sq-last-dark") : (isLight ? "sq-light" : "sq-dark"));
+            if (this.selectedSq === sq) clsName += " sq-selected";
+            if (legalTargets.has(sq)) clsName += legalTargets.get(sq) ? " sq-legal-capture" : " sq-legal-dot";
+            if (cell.className !== clsName) cell.className = clsName;
 
-            const coordColor = isLight ? "#739552" : "#ebecd0";
+            const coordColor = isLight ? "#769656" : "#eeeed2";
             if (cIdx === 0) {
-              const rk = document.createElement("span");
-              rk.className = "sq-coord-rank";
-              rk.style.color = coordColor;
-              rk.textContent = String(8 - r);
-              cell.appendChild(rk);
+              entry.rk.className = "sq-coord-rank";
+              entry.rk.style.color = coordColor;
+              entry.rk.textContent = String(8 - r);
+            } else if (!entry.rk.classList.contains("hidden")) {
+              entry.rk.className = "sq-coord-rank hidden";
             }
             if (rIdx === 7) {
-              const fl = document.createElement("span");
-              fl.className = "sq-coord-file";
-              fl.style.color = coordColor;
-              fl.textContent = files[c];
-              cell.appendChild(fl);
+              entry.fl.className = "sq-coord-file";
+              entry.fl.style.color = coordColor;
+              entry.fl.textContent = files[c];
+            } else if (!entry.fl.classList.contains("hidden")) {
+              entry.fl.className = "sq-coord-file hidden";
             }
+          }
+        }
 
+        // 2. Render HD pieces on dedicated GPU layer with true synchronous-reflow translate3d glide!
+        const sqVisualPos = (sq) => {
+          const fc = files.indexOf(sq[0]);
+          const rk = 8 - parseInt(sq[1], 10);
+          return [this.flipped ? (7 - fc) : fc, this.flipped ? (7 - rk) : rk];
+        };
+
+        const slideFromMap = new Map();
+        if (animMove && animMove.from && animMove.to && animMove.from !== animMove.to) {
+          slideFromMap.set(animMove.to, animMove.from);
+          if (animMove.flags && (animMove.flags.includes("k") || animMove.flags.includes("q"))) {
+            const rank = animMove.color === "w" ? "1" : "8";
+            if (animMove.flags.includes("k")) slideFromMap.set("f" + rank, "h" + rank);
+            else slideFromMap.set("d" + rank, "a" + rank);
+          }
+        }
+
+        const pLayer = this._piecesLayer;
+        pLayer.innerHTML = "";
+        const glidingSlots = [];
+
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
             const piece = board[r][c];
-            if (piece) {
-              cell.insertAdjacentHTML("beforeend", this.pieceSvg(piece.color, piece.type));
+            if (!piece) continue;
+            const sq = files[c] + (8 - r);
+            const [tx, ty] = sqVisualPos(sq);
+            const slot = document.createElement("div");
+            slot.className = "piece-slot";
+            slot.innerHTML = this.pieceSvg(piece.color, piece.type);
+            if (slideFromMap.has(sq)) {
+              const [fx, fy] = sqVisualPos(slideFromMap.get(sq));
+              slot.style.transform = `translate3d(${fx * 100}%, ${fy * 100}%, 0)`;
+              glidingSlots.push({ slot, tx, ty });
+            } else {
+              slot.style.transform = `translate3d(${tx * 100}%, ${ty * 100}%, 0)`;
             }
+            pLayer.appendChild(slot);
+          }
+        }
 
-            if (sq === lastTo && clsInfo && !this.retryMode && !this.exploreMode) {
-              const bdg = document.createElement("span");
-              bdg.className = "sq-move-badge";
-              bdg.style.background = clsInfo.color;
-              bdg.textContent = clsInfo.sym;
-              cell.appendChild(bdg);
-            }
-
-            cell.addEventListener("click", () => this.handleSquareClick(sq));
-            grid.appendChild(cell);
+        if (glidingSlots.length) {
+          // Single synchronous layout commit so browser starts transition from exact origin square
+          void pLayer.offsetWidth;
+          glidingSlots.forEach(({ slot, tx, ty }) => {
+            slot.classList.add("gliding");
+            slot.style.transform = `translate3d(${tx * 100}%, ${ty * 100}%, 0)`;
           });
-        });
+        }
 
-        // Draw Best Move / Best Reply emerald arrow
+        // 3. Render overlay layer (move-quality corner badge + Best Move emerald arrow)
+        const oLayer = this._overlayLayer;
+        oLayer.innerHTML = "";
+
+        if (lastTo && clsInfo && !this.retryMode && !this.exploreMode) {
+          const [bx, by] = sqVisualPos(lastTo);
+          const bSlot = document.createElement("div");
+          bSlot.className = "sq-badge-slot";
+          bSlot.style.transform = `translate3d(${bx * 100}%, ${by * 100}%, 0)`;
+          const bdg = document.createElement("span");
+          bdg.className = "sq-move-badge";
+          bdg.style.background = clsInfo.color;
+          bdg.textContent = clsInfo.sym;
+          bSlot.appendChild(bdg);
+          oLayer.appendChild(bSlot);
+        }
+
         const showArrow = (this.exploreMode && plyObj.bestUci) ||
           (!this.retryMode && !this.exploreMode && plyObj.cls && ["inaccuracy","mistake","miss","blunder"].includes(plyObj.cls) && plyObj.bestUci);
 
@@ -6062,10 +6391,7 @@
           svg.setAttribute("viewBox", "0 0 800 800");
           svg.setAttribute("class", "board-arrow-svg");
           const sqCenter = (sq) => {
-            const fc = files.indexOf(sq[0]);
-            const rk = 8 - parseInt(sq[1], 10);
-            const vx = this.flipped ? (7 - fc) : fc;
-            const vy = this.flipped ? (7 - rk) : rk;
+            const [vx, vy] = sqVisualPos(sq);
             return [vx * 100 + 50, vy * 100 + 50];
           };
           const [x1, y1] = sqCenter(plyObj.bestUci.slice(0, 2));
@@ -6080,39 +6406,7 @@
             </defs>
             <line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="rgba(129, 182, 76, 0.90)" stroke-width="18" stroke-linecap="round" marker-end="url(#bestArrowHead)" />
           `;
-          grid.appendChild(svg);
-        }
-
-        // Smooth 60fps GPU-composited piece glide animation (FLIP translate3d — zero layout reflow!)
-        if (animMove && animMove.from && animMove.to && animMove.from !== animMove.to) {
-          const slideList = [{ from: animMove.from, to: animMove.to }];
-          // Animate castling rook simultaneously too!
-          if (animMove.flags && (animMove.flags.includes("k") || animMove.flags.includes("q"))) {
-            const rank = animMove.color === "w" ? "1" : "8";
-            if (animMove.flags.includes("k")) slideList.push({ from: "h" + rank, to: "f" + rank });
-            else slideList.push({ from: "a" + rank, to: "d" + rank });
-          }
-          const sqVisualPos = (sq) => {
-            const fc = files.indexOf(sq[0]);
-            const rk = 8 - parseInt(sq[1], 10);
-            return [this.flipped ? (7 - fc) : fc, this.flipped ? (7 - rk) : rk];
-          };
-          slideList.forEach(({ from, to }) => {
-            const destCell = grid.querySelector('.sq-cell[data-sq="' + to + '"]');
-            const pieceEl = destCell ? destCell.querySelector(".chess-piece-svg") : null;
-            if (!pieceEl) return;
-            const [fx, fy] = sqVisualPos(from);
-            const [tx, ty] = sqVisualPos(to);
-            const dxPct = (fx - tx) * 113.6;
-            const dyPct = (fy - ty) * 113.6;
-            pieceEl.style.transform = `translate3d(${dxPct.toFixed(1)}%, ${dyPct.toFixed(1)}%, 0)`;
-            requestAnimationFrame(() => {
-              requestAnimationFrame(() => {
-                pieceEl.classList.add("piece-gliding");
-                pieceEl.style.transform = "translate3d(0, 0, 0)";
-              });
-            });
-          });
+          oLayer.appendChild(svg);
         }
       },
 
@@ -6284,11 +6578,20 @@
         badgeEl.style.background = "rgba(212,175,112,0.25)";
         badgeEl.style.color = "var(--gold-bright)";
         document.getElementById("revMoveTitle").textContent = lastMove ? ("Tried: " + lastMove.san) : "Exploring Line";
-        document.getElementById("revCoachText").textContent = this.exploreEval
+        const expCoachMsg = this.exploreEval
           ? (this.exploreEval.isCheckmate
               ? "Checkmate! " + (this.exploreEval.whiteWonMate ? "White wins." : "Black wins.")
               : "Live Stockfish outcome (" + this.formatEvalText(this.exploreEval) + "). Green arrow shows the strongest reply—keep moving pieces or hit Back to Game.")
           : "Calculating Stockfish continuation...";
+        document.getElementById("revCoachText").textContent = expCoachMsg;
+        const mB = document.getElementById("revMobBadge");
+        const mT = document.getElementById("revMobTitle");
+        const mC = document.getElementById("revMobCoach");
+        const mE = document.getElementById("revMobEval");
+        if (mB) { mB.textContent = "WHAT-IF"; mB.style.background = "rgba(212,175,112,0.25)"; mB.style.color = "var(--gold-bright)"; }
+        if (mT) mT.textContent = lastMove ? ("Tried: " + lastMove.san) : "Exploring Line";
+        if (mC) mC.textContent = expCoachMsg;
+        if (mE && this.exploreEval) mE.textContent = this.formatEvalText(this.exploreEval);
 
         this.renderEngineLines(this.exploreLines);
         const expAnim = (!this.exploreEval && lastMove) ? { from: lastMove.from, to: lastMove.to, flags: lastMove.flags || "", color: lastMove.color } : null;
@@ -6367,7 +6670,11 @@
         }
         if (!this.currentGame) return;
         this.exitExploreMode(false);
-        document.getElementById("revAutoPlayBtn").textContent = "Stop";
+        const btn = document.getElementById("revAutoPlayBtn");
+        if (btn) {
+          btn.classList.add("is-playing");
+          btn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><span class="text-[11px] tracking-wide">Pause</span>`;
+        }
         this.autoPlayTimer = setInterval(() => {
           if (this.currentPly >= this.currentGame.plies.length - 1) {
             this.stopAutoPlay();
@@ -6383,13 +6690,19 @@
           this.autoPlayTimer = null;
         }
         const btn = document.getElementById("revAutoPlayBtn");
-        if (btn) btn.textContent = "Play";
+        if (btn) {
+          btn.classList.remove("is-playing");
+          btn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg><span class="text-[11px] tracking-wide">Play</span>`;
+        }
       }
     };
 
     /* =========================================================================
        APP BOOTSTRAP
     ========================================================================= */
+    window.addEventListener("unhandledrejection", (ev) => {
+      if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
+    });
     window.addEventListener("DOMContentLoaded", () => {
       SettingsModule.init();
       SoundModule.init();

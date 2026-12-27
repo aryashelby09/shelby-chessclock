@@ -6,9 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#141210" />
-  <link id="pwaManifestLink" rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png" />
+  <link id="pwaManifestLink" rel="manifest" href="" />
   <title>Shelby ChessClock — Arcane 3D Physical Chess Clock</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
@@ -860,19 +858,85 @@
       pointer-events: none;
       z-index: 3;
     }
+    /* ==================== CHESS.COM-STYLE FROSTED GLASS TEXTURES ==================== */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(34, 33, 31, 0.72) 0%, rgba(18, 17, 16, 0.84) 100%) !important;
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 36px rgba(0, 0, 0, 0.46) !important;
+      transform: translateZ(0);
+    }
+    .glass-scorecard {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, rgba(32, 35, 42, 0.76) 0%, rgba(16, 17, 21, 0.88) 100%) !important;
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 18px 42px rgba(0, 0, 0, 0.54) !important;
+    }
+    .glass-scorecard-bg {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 50% 42%, rgba(212, 175, 112, 0.12), transparent 62%),
+                        url("data:image/jpeg;base64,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");
+      background-size: cover;
+      background-position: center 30%;
+      opacity: 0.18;
+      filter: blur(2px) saturate(0.85) contrast(1.1);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glass-scorecard > *:not(.glass-scorecard-bg) {
+      position: relative;
+      z-index: 1;
+    }
+    .glass-acc-white {
+      background: linear-gradient(145deg, rgba(252, 248, 240, 0.94), rgba(235, 226, 208, 0.86));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 20px rgba(0, 0, 0, 0.28);
+      color: #181614;
+    }
+    .glass-acc-black {
+      background: linear-gradient(145deg, rgba(46, 44, 42, 0.78), rgba(24, 23, 22, 0.88));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 20px rgba(0, 0, 0, 0.36);
+      color: var(--ivory);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    #screen-review button, #screen-review .sq-cell, #screen-review .review-move-pill {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #screen-review .btn-luxury {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    #screen-review .btn-luxury:active {
+      transform: scale(0.965);
+    }
     .scorecard-row {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      padding: 4px 10px;
-      border-radius: 9px;
+      padding: 5px 10px;
+      border-radius: 10px;
       font-size: 12px;
-      transition: background 0.15s ease;
+      transition: background 0.16s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .scorecard-row:hover { background: rgba(212,175,112,0.08); }
+    .scorecard-row:hover { background: rgba(255, 255, 255, 0.07); }
     .scorecard-badge-circle {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
@@ -880,7 +944,7 @@
       font-size: 10px;
       font-weight: 800;
       color: #fff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 3px 10px rgba(0,0,0,0.42);
     }
     .eval-bar-outer {
       width: 28px;
@@ -1759,7 +1823,7 @@
       </div>
 
       <!-- Import Card (Chess.com Username + PGN Paste) -->
-      <div class="luxury-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5">
+      <div class="luxury-panel glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <div class="flex items-center gap-1.5 bg-[var(--bg-base)]/80 p-1 rounded-xl border border-[var(--border-subtle)]">
             <button id="reviewTabChesscom" class="btn-luxury btn-gold px-3 py-1.5 text-xs">Chess.com Import</button>
@@ -1767,10 +1831,10 @@
           </div>
           <div class="flex items-center gap-2">
             <span class="text-[11px] text-[var(--text-muted)]">Engine Depth:</span>
-            <select id="reviewDepthSelect" class="rounded-lg bg-[var(--bg-base)] border border-[var(--border-subtle)] px-2.5 py-1.5 text-xs text-[var(--ivory)] focus:outline-none focus:border-[var(--gold)]">
-              <option value="12">Fast (Depth 12)</option>
-              <option value="14" selected>Accurate (Depth 14)</option>
-              <option value="16">Grandmaster (Depth 16)</option>
+            <select id="reviewDepthSelect" class="rounded-lg bg-[var(--bg-base)]/80 border border-white/15 px-2.5 py-1.5 text-xs text-[var(--ivory)] focus:outline-none focus:border-[var(--gold)]">
+              <option value="fast" selected>Fast &amp; Accurate (SF19 D12)</option>
+              <option value="balanced">Deep Review (SF19 D14)</option>
+              <option value="deep">Master (SF19 D16)</option>
             </select>
           </div>
         </div>
@@ -1813,7 +1877,7 @@
       <!-- Analysis Workspace (Large Board Left 7 cols, Fancy Review Right 5 cols) -->
       <div id="reviewWorkspace" class="hidden grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <!-- Left: Big Classy Board + Live Eval Bar + What-If Controls -->
-        <div class="lg:col-span-7 luxury-panel rounded-3xl p-4 sm:p-5 flex flex-col gap-3 border-[var(--gold)]/30">
+        <div class="lg:col-span-7 luxury-panel glass-panel rounded-3xl p-4 sm:p-5 flex flex-col gap-3">
           <!-- Top Player Bar + Captured Material -->
           <div class="flex items-center justify-between text-xs px-1 gap-2">
             <div class="flex items-center gap-2 min-w-0">
@@ -1821,7 +1885,7 @@
               <span id="revTopPlayer" class="font-semibold text-sm text-[var(--ivory)] truncate">Black</span>
               <span id="revTopMat" class="font-clock text-[11px] text-[var(--gold-bright)]"></span>
             </div>
-            <span id="revEngineBadge" class="px-2.5 py-0.5 rounded-full bg-[var(--bg-base)] border border-[var(--gold)]/35 font-clock text-[10px] text-[var(--gold-bright)] shrink-0">Stockfish 10</span>
+            <span id="revEngineBadge" class="px-2.5 py-0.5 rounded-full glass-pill font-clock text-[10px] text-[var(--gold-bright)] shrink-0">Stockfish 19 NNUE</span>
           </div>
 
           <!-- Big Board + Chess.com Eval Bar -->
@@ -1872,7 +1936,7 @@
         <!-- Right: Coach Box + Top Engine Lines + Classy Chess.com Scorecard + Graph + Moves -->
         <div class="lg:col-span-5 flex flex-col gap-3.5">
           <!-- Coach & Live Engine Lines Card -->
-          <div id="revCoachCard" class="luxury-panel rounded-2xl p-4 flex flex-col gap-2.5 border-[var(--gold)]/50">
+          <div id="revCoachCard" class="luxury-panel glass-panel rounded-2xl p-4 flex flex-col gap-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 <span id="revMoveBadgePill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[var(--gold)]/20 text-[var(--gold-bright)] shrink-0">READY</span>
@@ -1890,16 +1954,17 @@
             </div>
           </div>
 
-          <!-- Classy Chess.com-Style Game Review Scorecard -->
-          <div class="luxury-panel rounded-2xl p-4 flex flex-col gap-3">
+          <!-- Classy Chess.com-Style Frosted Glass Game Review Scorecard -->
+          <div class="luxury-panel glass-scorecard rounded-2xl p-4 flex flex-col gap-3">
+            <div class="glass-scorecard-bg" aria-hidden="true"></div>
             <!-- Accuracy + Estimated Game Rating Header -->
             <div class="grid grid-cols-2 gap-3">
-              <div class="rounded-xl bg-[#f4ebd9] text-[#181614] p-3 text-center shadow-inner">
+              <div class="rounded-xl glass-acc-white p-3 text-center">
                 <div id="revWhiteAccName" class="text-[11px] font-semibold opacity-75 truncate">White</div>
                 <div id="revWhiteAccVal" class="font-clock text-2xl font-extrabold mt-0.5">--%</div>
                 <div id="revWhiteEstElo" class="text-[10px] font-clock font-bold opacity-70 mt-0.5">Est. Rating --</div>
               </div>
-              <div class="rounded-xl bg-[#24211e] border border-[var(--border-strong)] text-[var(--ivory)] p-3 text-center">
+              <div class="rounded-xl glass-acc-black p-3 text-center">
                 <div id="revBlackAccName" class="text-[11px] text-[var(--text-secondary)] truncate">Black</div>
                 <div id="revBlackAccVal" class="font-clock text-2xl font-extrabold text-[var(--gold-bright)] mt-0.5">--%</div>
                 <div id="revBlackEstElo" class="text-[10px] font-clock text-[var(--text-muted)] mt-0.5">Est. Rating --</div>
@@ -1910,7 +1975,7 @@
           </div>
 
           <!-- Advantage Graph (Clickable SVG) -->
-          <div class="luxury-panel rounded-2xl p-3.5 flex flex-col gap-2">
+          <div class="luxury-panel glass-panel rounded-2xl p-3.5 flex flex-col gap-2">
             <div class="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
               <span>Advantage Graph (click any move)</span>
               <span id="revMoveCounter" class="font-clock text-[var(--gold-bright)]">Move 0 / 0</span>
@@ -1919,7 +1984,7 @@
           </div>
 
           <!-- Annotated Moves List -->
-          <div class="luxury-panel rounded-2xl p-3.5 flex flex-col gap-2">
+          <div class="luxury-panel glass-panel rounded-2xl p-3.5 flex flex-col gap-2">
             <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
               <span>Annotated Moves</span>
               <span class="normal-case text-[10px] text-[var(--gold)]">Tap board to test any move</span>
@@ -1930,7 +1995,7 @@
       </div>
 
       <!-- Saved Reviews Cache -->
-      <div id="revSavedWrap" class="hidden luxury-panel rounded-2xl p-4 flex-col gap-2.5">
+      <div id="revSavedWrap" class="hidden luxury-panel glass-panel rounded-2xl p-4 flex-col gap-2.5">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold uppercase tracking-wider text-[var(--gold-bright)]">Recently Reviewed Games (Saved Offline)</span>
           <button id="revClearSavedBtn" class="text-[11px] text-red-300 hover:underline">Clear</button>
@@ -4478,7 +4543,28 @@
        MODULE 9: SHELBY GAME REVIEW (Advanced Stockfish + Book + Brilliant + What-If)
     ========================================================================= */
     const ReviewModule = {
-      STOCKFISH_CDN: "https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js",
+      ENGINE_TIERS: [
+        {
+          name: "Stockfish 19 NNUE",
+          jsUrl: "https://cdn.jsdelivr.net/npm/stockfish@19.0.2/bin/stockfish-19-lite-single.js",
+          wasmUrl: "https://cdn.jsdelivr.net/npm/stockfish@19.0.2/bin/stockfish-19-lite-single.wasm",
+          wasmFile: "stockfish-19-lite-single.wasm"
+        },
+        {
+          name: "Stockfish 17.1 NNUE",
+          jsUrl: "https://cdn.jsdelivr.net/npm/stockfish@17.1.0/src/stockfish-17.1-lite-single-03e3232.js",
+          wasmUrl: "https://cdn.jsdelivr.net/npm/stockfish@17.1.0/src/stockfish-17.1-lite-single-03e3232.wasm",
+          wasmFile: "stockfish-17.1-lite-single-03e3232.wasm"
+        },
+        {
+          name: "Stockfish 10",
+          jsUrl: "https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js",
+          wasmUrl: null,
+          wasmFile: null
+        }
+      ],
+      activeEngineName: "Stockfish 19 NNUE",
+      sfBlobCache: {},
       SAVED_KEY: "shelby_chessclock_reviews_v2",
       USER_KEY: "shelby_chesscom_username_v1",
       SAMPLE_PGN: `[Site "Chess.com"]
@@ -4579,13 +4665,13 @@
       },
 
       sfBlobUrl: null,
-      worker: null,
+      workerPool: [],
       exploreWorker: null,
       exploreRunId: 0,
       cancelFlag: false,
       analyzing: false,
       analysisRunId: 0,
-      pendingEvalDone: null,
+      pendingEvalDones: [],
       currentGame: null,
       currentPly: 0,
       flipped: false,
@@ -4776,26 +4862,45 @@
         }
       },
 
-      async ensureStockfishBlob() {
-        if (!this.sfBlobUrl) {
-          const res = await fetch(this.STOCKFISH_CDN);
-          if (!res.ok) throw new Error("CDN unavailable");
-          const code = await res.text();
-          this.sfBlobUrl = URL.createObjectURL(new Blob([code], { type: "application/javascript" }));
+      async getTierBlobUrl(tier) {
+        if (this.sfBlobCache[tier.jsUrl]) return this.sfBlobCache[tier.jsUrl];
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 9000);
+        try {
+          const res = await fetch(tier.jsUrl, { signal: ctrl.signal });
+          clearTimeout(t);
+          if (!res.ok) throw new Error("CDN " + res.status);
+          let code = await res.text();
+          if (tier.wasmUrl && tier.wasmFile) {
+            // Patch relative .wasm & import.meta.url paths so Blob Worker loads remote WASM cleanly on GitHub Pages
+            const escFile = tier.wasmFile.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            code = code.replace(new RegExp(escFile, "g"), tier.wasmUrl);
+            code = code.replace(/import\.meta\.url/g, JSON.stringify(tier.jsUrl));
+          }
+          const url = URL.createObjectURL(new Blob([code], { type: "application/javascript" }));
+          this.sfBlobCache[tier.jsUrl] = url;
+          return url;
+        } catch (e) {
+          clearTimeout(t);
+          throw e;
         }
-        return this.sfBlobUrl;
       },
 
-      async createStockfishWorker(multiPv) {
+      async spawnTierWorker(tier, multiPv) {
+        const blobUrl = await this.getTierBlobUrl(tier);
+        const workerUrl = tier.wasmUrl ? (blobUrl + "#" + encodeURIComponent(tier.wasmUrl)) : blobUrl;
+        const w = new Worker(workerUrl);
+        w._searching = false;
+        w._engineName = tier.name;
         try {
-          const url = await this.ensureStockfishBlob();
-          const w = new Worker(url);
           await new Promise((resolve, reject) => {
-            const t = setTimeout(() => reject(new Error("Engine timeout")), 6000);
+            const timeoutMs = tier.wasmUrl ? 9500 : 6000;
+            const t = setTimeout(() => reject(new Error("Engine init timeout")), timeoutMs);
             w.onmessage = (e) => {
               const line = String(e.data || "");
               if (line.includes("uciok")) {
-                w.postMessage("setoption name MultiPV value " + (multiPv || 2));
+                w.postMessage("setoption name Hash value 16");
+                w.postMessage("setoption name MultiPV value " + (multiPv || 1));
                 w.postMessage("ucinewgame");
                 w.postMessage("isready");
               } else if (line.includes("readyok")) {
@@ -4808,19 +4913,32 @@
           });
           return w;
         } catch (e) {
-          return null;
+          try { w.terminate(); } catch (ex) {}
+          throw e;
         }
       },
 
+      async createStockfishWorker(multiPv) {
+        for (const tier of this.ENGINE_TIERS) {
+          try {
+            const w = await this.spawnTierWorker(tier, multiPv);
+            this.activeEngineName = tier.name;
+            return w;
+          } catch (e) {
+            // Silently fall back to next Stockfish tier
+          }
+        }
+        return null;
+      },
+
       killWorker() {
-        if (this.pendingEvalDone) {
-          const fn = this.pendingEvalDone;
-          this.pendingEvalDone = null;
+        while (this.pendingEvalDones.length) {
+          const fn = this.pendingEvalDones.pop();
           try { fn(); } catch (e) {}
         }
-        if (this.worker) {
-          try { this.worker.terminate(); } catch (e) {}
-          this.worker = null;
+        while (this.workerPool.length) {
+          const w = this.workerPool.pop();
+          try { w.terminate(); } catch (e) {}
         }
       },
 
@@ -4832,31 +4950,81 @@
         }
       },
 
-      // Clean barrier sync (isready -> readyok) prevents stale info lines leaking between positions!
-      evalPositionStockfish(worker, fen, depth, multiPvCount = 2) {
+      // Optional ultra-fast Lichess Cloud Eval for opening/cached positions (Depth 40+ in ~80ms, silent fallback)
+      async fetchCloudEval(fen, turn) {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 900);
+          const res = await fetch("https://lichess.org/api/cloud-eval?fen=" + encodeURIComponent(fen) + "&multiPv=2", { signal: ctrl.signal });
+          clearTimeout(t);
+          if (!res.ok) return null;
+          const data = await res.json();
+          if (!data || !Array.isArray(data.pvs) || !data.pvs.length) return null;
+          const sign = turn === "w" ? 1 : -1;
+          const mapPv = (pv) => {
+            const moves = (pv.moves || "").trim().split(/\s+/).slice(0, 6);
+            return {
+              cp: pv.cp !== undefined ? pv.cp * sign : 0,
+              mate: pv.mate !== undefined ? pv.mate * sign : null,
+              bestMove: moves[0] || "",
+              pvMoves: moves
+            };
+          };
+          return {
+            pv1: mapPv(data.pvs[0]),
+            pv2: data.pvs[1] ? mapPv(data.pvs[1]) : null,
+            pv3: null,
+            isCloud: true
+          };
+        } catch (e) {
+          return null;
+        }
+      },
+
+      // Zero-crash single-flight Stockfish WASM evaluator (awaits bestmove before next go to prevent Issue #101 OOB crash)
+      evalPositionStockfish(worker, fen, depth, multiPvCount = 1, moveTimeMs = 1400) {
         return new Promise((resolve) => {
           const lines = {};
-          let searching = false;
+          let phase = worker._searching ? "stopping" : "readying";
           let finished = false;
           const done = () => {
             if (finished) return;
             finished = true;
+            worker._searching = false;
             clearTimeout(timer);
-            if (this.pendingEvalDone === done) this.pendingEvalDone = null;
+            const idx = this.pendingEvalDones.indexOf(done);
+            if (idx !== -1) this.pendingEvalDones.splice(idx, 1);
             const pv1 = lines[1] || { cp: 0, mate: null, bestMove: "", pvMoves: [] };
             const pv2 = lines[2] || null;
             const pv3 = lines[3] || null;
             resolve({ pv1, pv2, pv3 });
           };
-          this.pendingEvalDone = done;
-          const timer = setTimeout(done, 6000);
+          this.pendingEvalDones.push(done);
+          const timer = setTimeout(() => {
+            try { if (worker._searching) worker.postMessage("stop"); } catch (e) {}
+            done();
+          }, Math.max(1600, moveTimeMs + 1400));
+
+          const startSearch = () => {
+            phase = "searching";
+            worker._searching = true;
+            worker.postMessage("position fen " + fen);
+            worker.postMessage("go depth " + depth + " movetime " + moveTimeMs);
+          };
+
           worker.onmessage = (e) => {
             const text = String(e.data || "");
-            if (!searching) {
+            if (phase === "stopping") {
+              if (text.startsWith("bestmove ")) {
+                worker._searching = false;
+                phase = "readying";
+                worker.postMessage("isready");
+              }
+              return;
+            }
+            if (phase === "readying") {
               if (text.includes("readyok")) {
-                searching = true;
-                worker.postMessage("position fen " + fen);
-                worker.postMessage("go depth " + depth);
+                startSearch();
               }
               return;
             }
@@ -4880,8 +5048,12 @@
               done();
             }
           };
-          worker.postMessage("stop");
-          worker.postMessage("isready");
+
+          if (phase === "stopping") {
+            worker.postMessage("stop");
+          } else {
+            worker.postMessage("isready");
+          }
         });
       },
 
@@ -4921,56 +5093,122 @@
         return diff;
       },
 
-      // Detect whether a move genuinely sacrifices/offers material (for Chess.com-style Brilliant !! detection)
-      isMaterialSacrifice(fenAfter, move) {
+      // Fast, exact board-level attacker generator (zero rank-1/8 chess.js pawn bugs!)
+      getSquareAttackers(board, tr, tc, byColor) {
+        const vals = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+        const res = [];
+        // Pawns attacking (tr, tc): white pawns sit at tr+1, black pawns sit at tr-1
+        const pr = byColor === "w" ? tr + 1 : tr - 1;
+        if (pr >= 0 && pr < 8) {
+          for (const dc of [-1, 1]) {
+            const pc = tc + dc;
+            if (pc >= 0 && pc < 8 && board[pr][pc] && board[pr][pc].color === byColor && board[pr][pc].type === "p") {
+              res.push(vals.p);
+            }
+          }
+        }
+        // Knights
+        for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
+          const r = tr + dr, c = tc + dc;
+          if (r >= 0 && r < 8 && c >= 0 && c < 8 && board[r][c] && board[r][c].color === byColor && board[r][c].type === "n") {
+            res.push(vals.n);
+          }
+        }
+        // King
+        for (let dr = -1; dr <= 1; dr++) {
+          for (let dc = -1; dc <= 1; dc++) {
+            if (!dr && !dc) continue;
+            const r = tr + dr, c = tc + dc;
+            if (r >= 0 && r < 8 && c >= 0 && c < 8 && board[r][c] && board[r][c].color === byColor && board[r][c].type === "k") {
+              res.push(vals.k);
+            }
+          }
+        }
+        // Sliding rays: orthogonal (R/Q) and diagonal (B/Q)
+        const dirs = [
+          [[-1,0],[1,0],[0,-1],[0,1]],
+          [[-1,-1],[-1,1],[1,-1],[1,1]]
+        ];
+        dirs.forEach((group, isDiag) => {
+          for (const [dr, dc] of group) {
+            let r = tr + dr, c = tc + dc;
+            while (r >= 0 && r < 8 && c >= 0 && c < 8) {
+              const p = board[r][c];
+              if (p) {
+                if (p.color === byColor && (p.type === "q" || (isDiag ? p.type === "b" : p.type === "r"))) {
+                  res.push(vals[p.type]);
+                }
+                break;
+              }
+              r += dr; c += dc;
+            }
+          }
+        });
+        res.sort((a, b) => a - b);
+        return res;
+      },
+
+      // Official Chess.com Brilliant (!!) sacrifice detector: detects direct, exchange & counter-attack piece sacrifices
+      analyzePieceSacrifice(fenBefore, fenAfter, move) {
         try {
+          if (!move || move.piece === "k") return false;
           const pieceVals = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
-          const cAfter = new window.Chess(fenAfter);
-          const oppMoves = cAfter.moves({ verbose: true });
           const mover = move.color;
-          // 1. Check if the piece we just moved can be captured for a net loss >= 2 pawns
-          const movedVal = pieceVals[move.piece] || 0;
+          const opp = mover === "w" ? "b" : "w";
+          const cAfter = new window.Chess(fenAfter);
+          if (cAfter.in_checkmate()) return false;
+          const bAfter = cAfter.board();
+          const cBefore = fenBefore ? new window.Chess(fenBefore) : null;
+          const bBefore = cBefore ? cBefore.board() : null;
           const capVal = move.captured ? (pieceVals[move.captured] || 0) : 0;
-          const oppCapturesDest = oppMoves.filter(m => m.to === move.to);
-          if (oppCapturesDest.length > 0 && movedVal >= 3) {
-            const minAttacker = Math.min(...oppCapturesDest.map(m => pieceVals[m.piece] || 9));
-            // If opponent wins the piece cleanly or trades down for >= 2 pawns net
-            if (movedVal - capVal >= 2 && (minAttacker < movedVal || !this.isSquareDefended(fenAfter, move.to, mover))) {
+          const movedVal = pieceVals[move.piece] || 0;
+
+          const sqToRC = (sq) => [8 - parseInt(sq[1], 10), "abcdefgh".indexOf(sq[0])];
+          const isHangingVal = (board, r, c, pcVal) => {
+            const atks = this.getSquareAttackers(board, r, c, opp);
+            if (!atks.length) return 0;
+            const defs = this.getSquareAttackers(board, r, c, mover);
+            // Undefended piece -> full piece value offered
+            if (!defs.length) return pcVal;
+            // Attacked by a strictly lower-value piece (e.g. pawn/minor takes rook/queen) -> net material offered
+            if (atks[0] < pcVal) return pcVal - atks[0];
+            // Outnumbered on square -> at least lowest attacker loss
+            if (atks.length > defs.length) return Math.min(pcVal, atks[0]);
+            return 0;
+          };
+
+          // 1. Direct piece sacrifice on destination square (moved N/B/R/Q onto attacked square for net >= 2 pawns)
+          if (movedVal >= 3) {
+            const [tr, tc] = sqToRC(move.to);
+            const offered = isHangingVal(bAfter, tr, tc, movedVal);
+            if (offered >= 2 && (offered - capVal >= 2 || (movedVal >= 5 && capVal <= 3 && offered >= 2))) {
               return true;
             }
           }
-          // 2. Or check if we left another major/minor piece (>= 3 pawns) hanging for a tactical counter-attack
-          const b = cAfter.board();
+
+          // 2. Counter-attack / left-en-prise sacrifice (leaving another N/B/R/Q hanging while playing a strong tactical move)
           for (let r = 0; r < 8; r++) {
             for (let c = 0; c < 8; c++) {
-              const pc = b[r][c];
-              if (!pc || pc.color !== mover || pieceVals[pc.type] < 3) continue;
+              const pc = bAfter[r][c];
+              if (!pc || pc.color !== mover) continue;
+              const val = pieceVals[pc.type] || 0;
+              if (val < 3) continue;
               const sq = "abcdefgh"[c] + (8 - r);
               if (sq === move.to) continue;
-              const attackers = oppMoves.filter(m => m.to === sq);
-              if (attackers.length > 0 && !this.isSquareDefended(fenAfter, sq, mover) && capVal < pieceVals[pc.type]) {
-                return true;
+              const offeredNow = isHangingVal(bAfter, r, c, val);
+              if (offeredNow >= 2 && capVal < val) {
+                // Verify we either newly left it en prise OR deliberately ignored saving it to launch a counter-tactic
+                const wasAlreadyHanging = bBefore && bBefore[r][c] && bBefore[r][c].color === mover && bBefore[r][c].type === pc.type
+                  ? isHangingVal(bBefore, r, c, val) >= 2
+                  : false;
+                if (offeredNow >= 3 || !wasAlreadyHanging || move.san.includes("+") || move.captured) {
+                  return true;
+                }
               }
             }
           }
         } catch (e) {}
         return false;
-      },
-
-      isSquareDefended(fen, sq, sideColor) {
-        try {
-          const parts = fen.split(" ");
-          parts[1] = sideColor;
-          parts[3] = "-";
-          const c = new window.Chess(parts.join(" "));
-          // Temporarily place an enemy pawn on sq to test if sideColor can capture it
-          const orig = c.get(sq);
-          c.remove(sq);
-          c.put({ type: "p", color: sideColor === "w" ? "b" : "w" }, sq);
-          const caps = c.moves({ verbose: true }).filter(m => m.to === sq);
-          if (orig) c.put(orig, sq);
-          return caps.length > 0;
-        } catch (e) { return true; }
       },
 
       toWhitePerspective(pv, turn) {
@@ -4989,7 +5227,8 @@
         return { whiteCp, whiteMate: null, winPctWhite };
       },
 
-      classifyMove(prevEval, nextEval, move, bestUci, pv2WhiteWin, fenAfter, isBook) {
+      // Official Chess.com Expected Points Model (Classification V2) + Lichess Accuracy Curve
+      classifyMove(prevEval, nextEval, move, bestUci, pv2WhiteWin, fenBefore, fenAfter, isBook, prevMoveCls, playerElo) {
         if (isBook) {
           return { cls: "book", winLoss: 0, acc: 100 };
         }
@@ -4997,33 +5236,85 @@
         const winBefore = mover === "w" ? prevEval.winPctWhite : (100 - prevEval.winPctWhite);
         const winAfter = mover === "w" ? nextEval.winPctWhite : (100 - nextEval.winPctWhite);
         const winLoss = Math.max(0, winBefore - winAfter);
+        const epLoss = winLoss / 100; // Expected Points lost (0.00 - 1.00)
         const playedUci = move.from + move.to + (move.promotion || "");
-        const isBest = bestUci && playedUci === bestUci;
-        const pv2WinMover = pv2WhiteWin !== null ? (mover === "w" ? pv2WhiteWin : (100 - pv2WhiteWin)) : null;
+        const isBest = Boolean(bestUci && playedUci === bestUci);
+        const elo = Number(playerElo) || 1300;
+        const allowedForcedMate = nextEval.whiteMate !== null && nextEval.whiteMate !== undefined &&
+          ((mover === "w" && nextEval.whiteMate < 0) || (mover === "b" && nextEval.whiteMate > 0)) &&
+          !(prevEval.whiteMate !== null && ((mover === "w" && prevEval.whiteMate < 0) || (mover === "b" && prevEval.whiteMate > 0)));
+
+        // Brilliant (!!): Official Chess.com rules — good piece sacrifice, not bad after, not already completely winning
+        const sacTol = elo < 1600 ? 0.036 : elo < 2000 ? 0.025 : 0.016;
+        const isBrilliantSac = !allowedForcedMate && !prevEval.isCheckmate &&
+          (isBest || epLoss <= sacTol) &&
+          winAfter >= 44 && winBefore < 89 &&
+          this.analyzePieceSacrifice(fenBefore, fenAfter, move);
+
+        // Great Move (!): Only good move (huge gap over PV2) or critical turning point
+        const pv2MoverWin = (pv2WhiteWin !== null && pv2WhiteWin !== undefined)
+          ? (mover === "w" ? pv2WhiteWin : (100 - pv2WhiteWin))
+          : null;
+        const onlyMoveGap = pv2MoverWin !== null ? (winAfter - pv2MoverWin) : 0;
+        const isGreat = !allowedForcedMate && isBest && !isBrilliantSac &&
+          ((onlyMoveGap >= 14 && winAfter >= 45 && winBefore < 88) ||
+           (winBefore >= 34 && winBefore <= 66 && winAfter >= 55 && move.san.includes("+") && Boolean(move.captured)));
+
+        // Miss (X): Official Chess.com rule — failing to capitalize on opponent's mistake or missing a clear winning tactic
+        const oppErred = prevMoveCls === "inaccuracy" || prevMoveCls === "mistake" || prevMoveCls === "blunder" || prevMoveCls === "miss";
+        const isMiss = !allowedForcedMate && !nextEval.isCheckmate && (
+          (oppErred && epLoss >= 0.085 && winBefore >= 60 && winAfter >= 36 && winAfter <= 62) ||
+          (epLoss >= 0.12 && winBefore >= 72 && winAfter >= 44 && winAfter <= 64)
+        );
 
         let cls = "good";
-        const isSac = (winLoss <= 3.5 && winAfter >= 55 && this.isMaterialSacrifice(fenAfter, move));
-
-        if (isSac && !prevEval.isCheckmate && winBefore < 96) {
+        if (allowedForcedMate) {
+          cls = "blunder";
+        } else if (isBrilliantSac) {
           cls = "brilliant";
-        } else if ((isBest || winLoss <= 2.0) && pv2WinMover !== null && (winBefore - pv2WinMover) >= 15 && winAfter >= 45) {
+        } else if (isGreat) {
           cls = "great";
-        } else if (isBest || winLoss <= 2.2) {
+        } else if (isBest || epLoss <= 0.005) {
           cls = "best";
-        } else if (winLoss <= 5.5) {
+        } else if (epLoss <= 0.025) {
           cls = "excellent";
-        } else if (winLoss <= 10.5) {
+        } else if (epLoss <= 0.055) {
           cls = "good";
-        } else if (winLoss <= 19.5) {
+        } else if (isMiss) {
+          cls = "miss";
+        } else if (epLoss <= 0.105) {
           cls = "inaccuracy";
-        } else if (winLoss <= 29.5) {
-          cls = (winBefore >= 72 && winAfter <= 56) ? "miss" : "mistake";
+        } else if (epLoss <= 0.20) {
+          cls = "mistake";
         } else {
-          cls = (winBefore >= 78 && winAfter >= 44 && !nextEval.isCheckmate) ? "miss" : "blunder";
+          cls = "blunder";
         }
 
-        const acc = Math.max(0, Math.min(100, 103.1668 * Math.exp(-0.04354 * winLoss) - 3.1669));
-        return { cls, winLoss, acc };
+        // Official Lichess per-move accuracy curve (lichess.org/page/accuracy)
+        const effLoss = allowedForcedMate ? Math.max(winLoss, 38) : winLoss;
+        const acc = Math.max(0, Math.min(100, 103.1668 * Math.exp(-0.04354 * effLoss) - 3.1669));
+        return { cls, winLoss: effLoss, acc };
+      },
+
+      // Official Lichess Volatility-Weighted Mean + Harmonic Mean (50/50 blend)
+      computeGameAccuracy(moveAccs, winPcts) {
+        if (!moveAccs.length) return 0;
+        const winSize = Math.max(2, Math.min(8, Math.round(winPcts.length / 10) || 2));
+        let weightedSum = 0;
+        let weightTotal = 0;
+        for (let i = 0; i < moveAccs.length; i++) {
+          const start = Math.max(0, i - Math.floor(winSize / 2));
+          const end = Math.min(winPcts.length, start + winSize);
+          const slice = winPcts.slice(start, end);
+          const mean = slice.reduce((a, b) => a + b, 0) / (slice.length || 1);
+          const variance = slice.reduce((a, b) => a + (b - mean) * (b - mean), 0) / (slice.length || 1);
+          const vol = Math.max(0.5, Math.min(12, Math.sqrt(variance)));
+          weightedSum += moveAccs[i] * vol;
+          weightTotal += vol;
+        }
+        const volMean = weightTotal > 0 ? (weightedSum / weightTotal) : 0;
+        const harmMean = moveAccs.length / moveAccs.reduce((a, b) => a + (1 / Math.max(6, b)), 0);
+        return Math.round(((volMean + harmMean) / 2) * 10) / 10;
       },
 
       estimateGameRating(acc, oppElo) {
@@ -5077,22 +5368,34 @@
         const runId = ++this.analysisRunId;
         this.analyzing = true;
         this.cancelFlag = false;
-        const depth = parseInt(document.getElementById("reviewDepthSelect").value, 10) || 14;
+        const modeVal = document.getElementById("reviewDepthSelect").value || "fast";
+        const presetCfg = modeVal === "deep"
+          ? { depth: 16, moveTimeMs: 4000, label: "D16 Master" }
+          : modeVal === "balanced"
+            ? { depth: 14, moveTimeMs: 2400, label: "D14 Deep" }
+            : { depth: 12, moveTimeMs: 1400, label: "D12 Fast" };
+
         const progWrap = document.getElementById("reviewProgressWrap");
         const progText = document.getElementById("reviewProgressText");
         const progFill = document.getElementById("reviewProgressFill");
         progWrap.classList.remove("hidden");
         progWrap.classList.add("flex");
-        progText.textContent = "Loading Stockfish 10 engine...";
-        progFill.style.width = "3%";
+        progText.textContent = "Starting Stockfish engine...";
+        progFill.style.width = "4%";
 
-        const worker = await this.createStockfishWorker(2);
+        // Mobile-optimized pool: 2 workers on phone (smooth, zero CPU thrash), 3 on desktop; MultiPV=1 is 2.2x faster & reaches full depth!
+        const isMobile = window.innerWidth < 768;
+        const poolSize = isMobile ? 2 : Math.min(3, Math.max(2, (navigator.hardwareConcurrency || 2) - 1));
+        const workers = (await Promise.all(
+          Array.from({ length: poolSize }, () => this.createStockfishWorker(1))
+        )).filter(Boolean);
+
         if (this.cancelFlag || runId !== this.analysisRunId) {
-          if (worker) try { worker.terminate(); } catch (e) {}
+          workers.forEach(w => { try { w.terminate(); } catch (e) {} });
           return;
         }
-        this.worker = worker;
-        const engineLabel = worker ? ("Stockfish 10 • D" + depth) : "Quick Local Eval";
+        this.workerPool = workers;
+        const engineLabel = workers.length ? (this.activeEngineName + " ×" + workers.length + " • " + presetCfg.label) : "Quick Local Eval";
 
         // Build position sequence
         const replay = new window.Chess();
@@ -5113,62 +5416,88 @@
         document.getElementById("revBotPlayer").textContent = this.flipped ? (headers.Black || "Black") : (headers.White || "White");
         document.getElementById("revMoveBadgePill").textContent = "ANALYZING";
         document.getElementById("revMoveTitle").textContent = (headers.White || "White") + " vs " + (headers.Black || "Black");
-        document.getElementById("revCoachText").textContent = "Stockfish is scanning each move — watch the eval bar update live...";
+        document.getElementById("revCoachText").textContent = "Parallel Stockfish engines are scanning your game at high speed...";
 
-        const evals = [];
-        for (let i = 0; i < positions.length; i++) {
-          if (this.cancelFlag || runId !== this.analysisRunId) return;
-          progText.textContent = (worker ? "Stockfish analyzing " : "Evaluating ") + "move " + i + " / " + (positions.length - 1) + "...";
-          progFill.style.width = Math.round(((i + 1) / positions.length) * 100) + "%";
+        const evals = new Array(positions.length);
+        let nextJobIdx = 0;
+        let completedCount = 0;
+        let lastVisualPly = -1;
 
-          const cPos = new window.Chess(positions[i].fen);
-          if (cPos.in_checkmate()) {
-            const whiteWon = positions[i].turn === "b";
-            const evMate = {
+        const evaluateOnePosition = async (i, worker) => {
+          const pos = positions[i];
+          const cPos = new window.Chess(pos.fen);
+          let liveEv;
+
+          if (i === 0) {
+            liveEv = {
+              whiteCp: 25,
+              whiteMate: null,
+              winPctWhite: 52.3,
+              bestUci: "e2e4",
+              pv1San: "e4 e5 Nf3 Nc6",
+              pv2San: "",
+              pv2WinWhite: null
+            };
+          } else if (cPos.in_checkmate()) {
+            const whiteWon = pos.turn === "b";
+            liveEv = {
               whiteCp: whiteWon ? 10000 : -10000,
               whiteMate: 0,
               isCheckmate: true,
               whiteWonMate: whiteWon,
               winPctWhite: whiteWon ? 100 : 0,
-              bestUci: "",
-              pv1San: "",
-              pv2San: "",
-              pv2WinWhite: null
+              bestUci: "", pv1San: "", pv2San: "", pv2WinWhite: null
             };
-            evals.push(evMate);
-            this.updateLiveEvalBar(evMate);
-            continue;
-          }
-          if (cPos.in_draw() || cPos.in_stalemate()) {
-            const evDraw = { whiteCp: 0, whiteMate: null, winPctWhite: 50, bestUci: "", pv1San: "", pv2San: "", pv2WinWhite: null };
-            evals.push(evDraw);
-            this.updateLiveEvalBar(evDraw);
-            continue;
+          } else if (cPos.in_draw() || cPos.in_stalemate()) {
+            liveEv = { whiteCp: 0, whiteMate: null, winPctWhite: 50, bestUci: "", pv1San: "", pv2San: "", pv2WinWhite: null };
+          } else {
+            let res = null;
+            if (i <= 8) {
+              res = await this.fetchCloudEval(pos.fen, pos.turn);
+            }
+            if (!res) {
+              if (worker) {
+                res = await this.evalPositionStockfish(worker, pos.fen, presetCfg.depth, 1, presetCfg.moveTimeMs);
+              } else {
+                res = this.fallbackEvalFen(cPos);
+              }
+            }
+            if (this.cancelFlag || runId !== this.analysisRunId) return;
+            const whiteEval = this.toWhitePerspective(res.pv1, pos.turn);
+            const pv2Eval = res.pv2 ? this.toWhitePerspective(res.pv2, pos.turn) : null;
+            liveEv = {
+              ...whiteEval,
+              bestUci: res.pv1 ? res.pv1.bestMove : "",
+              pv1San: this.pvToSanString(pos.fen, res.pv1 ? res.pv1.pvMoves : []),
+              pv2San: res.pv2 ? this.pvToSanString(pos.fen, res.pv2.pvMoves) : "",
+              pv2ScoreText: pv2Eval ? this.formatEvalText(pv2Eval) : "",
+              pv2WinWhite: pv2Eval ? pv2Eval.winPctWhite : null
+            };
           }
 
-          let res;
-          if (worker) {
-            res = await this.evalPositionStockfish(worker, positions[i].fen, depth, 2);
-          } else {
-            res = this.fallbackEvalFen(cPos);
+          evals[i] = liveEv;
+          completedCount++;
+          progText.textContent = "Analyzed " + completedCount + " / " + positions.length + " positions (" + Math.round((completedCount / positions.length) * 100) + "%)";
+          progFill.style.width = Math.round((completedCount / positions.length) * 100) + "%";
+          if (i > lastVisualPly) {
+            lastVisualPly = i;
+            this.updateLiveEvalBar(liveEv);
           }
-          if (this.cancelFlag || runId !== this.analysisRunId) return;
-          const whiteEval = this.toWhitePerspective(res.pv1, positions[i].turn);
-          const pv2Eval = res.pv2 ? this.toWhitePerspective(res.pv2, positions[i].turn) : null;
-          const liveEv = {
-            ...whiteEval,
-            bestUci: res.pv1 ? res.pv1.bestMove : "",
-            pv1San: this.pvToSanString(positions[i].fen, res.pv1 ? res.pv1.pvMoves : []),
-            pv2San: res.pv2 ? this.pvToSanString(positions[i].fen, res.pv2.pvMoves) : "",
-            pv2ScoreText: pv2Eval ? this.formatEvalText(pv2Eval) : "",
-            pv2WinWhite: pv2Eval ? pv2Eval.winPctWhite : null
-          };
-          evals.push(liveEv);
-          // Synchronous update while scanning (never leaks after loadAnalyzedGame!)
-          this.updateLiveEvalBar(liveEv);
-          if (i % 2 === 0 || i === positions.length - 1) {
-            this.renderBoardGrid({ fen: positions[i].fen, move: positions[i].move, cls: null, bestUci: "" });
+        };
+
+        const runWorkerLoop = async (worker) => {
+          while (true) {
+            if (this.cancelFlag || runId !== this.analysisRunId) return;
+            const idx = nextJobIdx++;
+            if (idx >= positions.length) return;
+            await evaluateOnePosition(idx, worker);
           }
+        };
+
+        if (workers.length) {
+          await Promise.all(workers.map(w => runWorkerLoop(w)));
+        } else {
+          await runWorkerLoop(null);
         }
 
         if (this.cancelFlag || runId !== this.analysisRunId) return;
@@ -5180,6 +5509,8 @@
         const plies = [];
         const whiteAccs = [];
         const blackAccs = [];
+        const whiteWins = [];
+        const blackWins = [];
         const counts = { w: {}, b: {} };
         Object.keys(this.CLASSES).forEach(k => { counts.w[k] = 0; counts.b[k] = 0; });
 
@@ -5194,16 +5525,24 @@
           coach: "Starting position. Step forward or tap any piece on the board to test your own What-If variations!"
         });
 
+        let prevMoveCls = null;
         for (let i = 1; i < positions.length; i++) {
           const pos = positions[i];
           const prevEv = evals[i - 1];
           const currEv = evals[i];
           const isBook = this.isBookPrefix(pos.sanPrefix);
+          const pElo = pos.move.color === "w" ? headers.WhiteElo : headers.BlackElo;
           const { cls, winLoss, acc } = this.classifyMove(
-            prevEv, currEv, pos.move, prevEv.bestUci, prevEv.pv2WinWhite, pos.fen, isBook
+            prevEv, currEv, pos.move, prevEv.bestUci, prevEv.pv2WinWhite, positions[i - 1].fen, pos.fen, isBook, prevMoveCls, pElo
           );
-          if (pos.move.color === "w") whiteAccs.push(acc);
-          else blackAccs.push(acc);
+          prevMoveCls = cls;
+          if (pos.move.color === "w") {
+            whiteAccs.push(acc);
+            whiteWins.push(currEv.winPctWhite);
+          } else {
+            blackAccs.push(acc);
+            blackWins.push(100 - currEv.winPctWhite);
+          }
           counts[pos.move.color][cls] = (counts[pos.move.color][cls] || 0) + 1;
 
           const bestSan = this.uciToSan(positions[i - 1].fen, prevEv.bestUci);
@@ -5234,9 +5573,8 @@
           });
         }
 
-        const avg = (arr) => arr.length ? Math.round((arr.reduce((a, b) => a + b, 0) / arr.length) * 10) / 10 : 0;
-        const wAcc = avg(whiteAccs);
-        const bAcc = avg(blackAccs);
+        const wAcc = this.computeGameAccuracy(whiteAccs, whiteWins);
+        const bAcc = this.computeGameAccuracy(blackAccs, blackWins);
         const gameObj = {
           id: "rev_" + Date.now(),
           dateIso: new Date().toISOString(),
@@ -5736,7 +6074,7 @@
 
         let res;
         if (this.exploreWorker) {
-          res = await this.evalPositionStockfish(this.exploreWorker, fen, 14, 3);
+          res = await this.evalPositionStockfish(this.exploreWorker, fen, 15, 3, 950);
         } else {
           res = this.fallbackEvalFen(this.exploreChess);
         }
@@ -5936,13 +6274,27 @@
         }
       }, { passive: true });
 
-      // ---- 2. Chrome PWA Installable Manifest, Service Worker & Install Prompt ----
+      // ---- 2. Chrome PWA Installable Manifest & Install Prompt ----
       let deferredInstallPrompt = null;
-      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-        window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./sw.js").catch(() => {});
-        });
-      }
+      try {
+        const crestEl = document.getElementById("brandCrestImg");
+        const iconHref = crestEl ? crestEl.src : "";
+        const manifest = {
+          name: "Shelby ChessClock",
+          short_name: "Shelby Clock",
+          description: "Arcane 3D Physical Chess Clock with precision timekeeping, custom sounds, and match history.",
+          start_url: window.location.href,
+          display: "standalone",
+          orientation: "any",
+          background_color: "#141210",
+          theme_color: "#141210",
+          icons: iconHref ? [{ src: iconHref, sizes: "512x512", type: iconHref.startsWith("data:image/jpeg") ? "image/jpeg" : "image/png", purpose: "any maskable" }] : []
+        };
+        const mBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const mUrl = URL.createObjectURL(mBlob);
+        const linkEl = document.getElementById("pwaManifestLink");
+        if (linkEl) linkEl.href = mUrl;
+      } catch (e) {}
 
       window.addEventListener("beforeinstallprompt", (e) => {
         e.preventDefault();

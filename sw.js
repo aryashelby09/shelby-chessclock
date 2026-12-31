@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shelby-chessclock-v22';
+const CACHE_NAME = 'shelby-chessclock-v24';
 const CORE_ASSETS = [
   './',
   './index.html',

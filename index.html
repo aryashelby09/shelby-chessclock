@@ -607,7 +607,8 @@
       align-items: center;
       justify-content: center;
       gap: 0.25rem;
-      padding: 0.42rem 0.55rem;
+      padding: 0.5rem 0.55rem;
+      min-height: 36px;
       border-radius: 0.65rem;
       font-size: 11px;
       font-weight: 600;
@@ -1748,9 +1749,14 @@
             <h2 class="font-serif-luxury text-xl sm:text-2xl font-semibold text-[var(--ivory)]">Select Time Control</h2>
             <p class="text-xs text-[var(--text-secondary)]">Tap any preset to launch the match clock immediately</p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <span class="text-xs text-[var(--text-secondary)]">Increment:</span>
             <span id="homeIncrementBadge" class="px-2.5 py-1 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-xs font-clock text-[var(--gold-bright)]">+0s</span>
+            <span class="text-xs text-[var(--text-secondary)] ml-1">Illegal:</span>
+            <div class="inline-flex items-center gap-1">
+              <button type="button" id="homeIllegalLimit2" class="btn-luxury btn-gold px-2 py-1 text-[11px] font-clock" title="Loss on 2nd illegal move (FIDE)">2</button>
+              <button type="button" id="homeIllegalLimit3" class="btn-luxury px-2 py-1 text-[11px] font-clock" title="Loss on 3rd illegal move (Club)">3</button>
+            </div>
           </div>
         </div>
 
@@ -2163,7 +2169,7 @@
                 </div>
                 <div class="flex items-center gap-1.5 text-xs shrink-0 flex-wrap justify-end">
                   <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-400/25 font-clock text-[11px] text-emerald-300">Taken: <strong id="clockBlackTaken" class="text-emerald-200">0s</strong></span>
-                  <span id="clockBlackPenaltyPill" class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 font-clock text-[11px] text-[var(--clock-black-sub)]">Illegal: 0/2</span>
+                  <button type="button" id="clockBlackPenaltyPill" data-stop-clock="true" class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 font-clock text-[11px] text-[var(--clock-black-sub)] cursor-pointer hover:border-amber-400/50 transition" title="Tap to record Illegal Move for Black">Illegal: 0/2</button>
                   <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 font-clock text-[11px] text-[var(--clock-black-sub)]">Moves: <strong id="clockBlackMoves" class="text-[var(--clock-black-text)]">0</strong></span>
                 </div>
               </div>
@@ -2222,7 +2228,7 @@
                 </div>
                 <div class="flex items-center gap-1.5 text-xs shrink-0 flex-wrap justify-end">
                   <span class="px-2 py-0.5 rounded-md bg-emerald-900/15 border border-emerald-800/30 font-clock text-[11px] text-emerald-900">Taken: <strong id="clockWhiteTaken" class="text-emerald-950">0s</strong></span>
-                  <span id="clockWhitePenaltyPill" class="px-2 py-0.5 rounded-md bg-black/8 border border-black/15 font-clock text-[11px] text-[var(--clock-white-sub)]">Illegal: 0/2</span>
+                  <button type="button" id="clockWhitePenaltyPill" data-stop-clock="true" class="px-2 py-0.5 rounded-md bg-black/8 border border-black/15 font-clock text-[11px] text-[var(--clock-white-sub)] cursor-pointer hover:border-amber-700/50 transition" title="Tap to record Illegal Move for White">Illegal: 0/2</button>
                   <span class="px-2 py-0.5 rounded-md bg-black/8 border border-black/15 font-clock text-[11px] text-[var(--clock-white-sub)]">Moves: <strong id="clockWhiteMoves" class="text-[var(--clock-white-text)]">0</strong></span>
                 </div>
               </div>
@@ -3002,12 +3008,14 @@
             <span class="text-[11px] text-[var(--text-muted)]">Finish Reason</span>
             <input id="editHistReason" type="text" list="editHistReasonList" maxlength="48" placeholder="Checkmate, Timeout, Resignation..." class="w-full rounded-xl bg-[#161412] border border-[var(--border-subtle)] px-3 py-2 text-sm text-[var(--ivory)] focus:outline-none focus:border-[var(--gold)]" />
             <datalist id="editHistReasonList">
+              <option value="Checkmate (Black checkmated)"></option>
+              <option value="Checkmate (White checkmated)"></option>
               <option value="Checkmate"></option>
               <option value="Timeout"></option>
               <option value="Resignation"></option>
               <option value="Draw Agreed"></option>
               <option value="2nd Illegal Move"></option>
-              <option value="Win Claimed"></option>
+              <option value="3rd Illegal Move"></option>
             </datalist>
           </label>
         </div>
@@ -3176,13 +3184,13 @@
       <div class="flex items-center gap-3">
         <img src="data:image/jpeg;base64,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" alt="Shelby ChessClock" class="w-11 h-11 rounded-2xl object-cover border border-[var(--gold)]/60 shadow-lg shrink-0" />
         <div>
-          <div class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--gold-bright)]">Updated to v22</div>
+          <div class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--gold-bright)]">Updated to v24</div>
           <h3 class="font-serif-luxury text-xl sm:text-2xl font-semibold text-[var(--ivory)]">What&apos;s New in Shelby</h3>
         </div>
       </div>
       <ul class="rounded-2xl bg-[var(--bg-base)]/80 border border-[var(--border-subtle)] p-4 text-xs text-[var(--text-secondary)] space-y-2 leading-relaxed list-disc pl-6">
-        <li><strong class="text-[var(--ivory)]">Authentic Chess.com Neo Pieces:</strong> Rebuilt default Neo Staunton pieces with crisp sculptural silhouettes, clean shading, and global gradients that render everywhere cleanly.</li>
-        <li><strong class="text-[var(--ivory)]">Silky 60fps Transitions:</strong> Eliminated hidden modal blur lag, scroll-vs-animation jumps on tab switches, and forced reflows during move gliding, plus added active nav highlights.</li>
+        <li><strong class="text-[var(--ivory)]">Bulletproof Illegal Move System:</strong> Reliable 1-tap Illegal buttons and tappable top pills, instant 2/3 Illegal Limit toggle on Home, auto-pause during final forfeit confirmation (resumes on Cancel), and accurate 2nd &amp; 3rd illegal move logs.</li>
+        <li><strong class="text-[var(--ivory)]">Chess.com Neo Pieces &amp; 60fps UI:</strong> Authentic sculpted Neo pieces and ultra-smooth zero-lag transitions.</li>
         <li><strong class="text-[var(--ivory)]">Safe Zero-Loss Updates:</strong> All your history, custom sounds, settings, and active tournaments remain safely preserved.</li>
       </ul>
       <div class="flex items-center justify-end">
@@ -3982,7 +3990,7 @@
           blackTimeTakenMs: 0,
           whiteAddedMs: 0,
           blackAddedMs: 0,
-          illegalLimit: (config.illegalLimit === 3 || (SettingsModule.data && SettingsModule.data.illegalMoveLimit === 3)) ? 3 : 2,
+          illegalLimit: (config.illegalLimit === 2 || config.illegalLimit === 3) ? config.illegalLimit : ((SettingsModule.data && SettingsModule.data.illegalMoveLimit === 3) ? 3 : 2),
           illegalMoves: { white: 0, black: 0 },
           penalties: [],
           pendingDrawOffer: null, // null | "white" | "black" (who offered)
@@ -4379,6 +4387,13 @@
         const saved = StorageModule.get(StorageModule.KEYS.ACTIVE_GAME, null);
         if (!saved || saved.status === "finished") return false;
         this.state = saved;
+        if (!this.state.illegalMoves || typeof this.state.illegalMoves !== "object") {
+          this.state.illegalMoves = { white: 0, black: 0 };
+        }
+        this.state.illegalMoves.white = Number(this.state.illegalMoves.white) || 0;
+        this.state.illegalMoves.black = Number(this.state.illegalMoves.black) || 0;
+        if (!Array.isArray(this.state.penalties)) this.state.penalties = [];
+        this.state.illegalLimit = this.state.illegalLimit === 3 ? 3 : 2;
         if (this.state.status === "running" && this.state.turnAnchorEpoch && this.state.turnAnchorRemainingMs !== null) {
           const elapsed = Math.max(0, Date.now() - this.state.turnAnchorEpoch);
           const remaining = Math.max(0, this.state.turnAnchorRemainingMs - elapsed);
@@ -4423,8 +4438,10 @@
       recordIllegalWarning(offendingSide) {
         const st = TimerModule.state;
         if (!st || st.status === "finished") return false;
-        const limit = st.illegalLimit || 2;
-        const nextCount = (st.illegalMoves[offendingSide] || 0) + 1;
+        if (!st.illegalMoves || typeof st.illegalMoves !== "object") st.illegalMoves = { white: 0, black: 0 };
+        if (!Array.isArray(st.penalties)) st.penalties = [];
+        const limit = st.illegalLimit === 3 ? 3 : 2;
+        const nextCount = (Number(st.illegalMoves[offendingSide]) || 0) + 1;
         if (nextCount >= limit) return false;
 
         st.illegalMoves[offendingSide] = nextCount;
@@ -4434,7 +4451,7 @@
         const ord = nextCount === 1 ? "1st" : "2nd";
 
         st.penalties.push({
-          type: "first_illegal",
+          type: "warning_illegal",
           offender: offendingSide,
           offenderName,
           beneficiary: opponentSide,
@@ -4460,8 +4477,15 @@
       requestFinalIllegal(offendingSide) {
         const st = TimerModule.state;
         if (!st || st.status === "finished") return;
-        const limit = st.illegalLimit || 2;
-        if ((st.illegalMoves[offendingSide] || 0) < limit - 1 || st.illegalMoves[offendingSide] >= limit) return;
+        if (!st.illegalMoves || typeof st.illegalMoves !== "object") st.illegalMoves = { white: 0, black: 0 };
+        if (!Array.isArray(st.penalties)) st.penalties = [];
+        const limit = st.illegalLimit === 3 ? 3 : 2;
+        const cur = Number(st.illegalMoves[offendingSide]) || 0;
+        if (cur < limit - 1 || cur >= limit) return;
+
+        // Auto-pause clock while confirming final illegal move so nobody flags during dialog
+        const wasRunning = st.status === "running";
+        if (wasRunning) TimerModule.pauseMatch();
 
         const offenderLabel = offendingSide === "white" ? "White (" + st.whiteName + ")" : "Black (" + st.blackName + ")";
         const winnerSide = offendingSide === "white" ? "black" : "white";
@@ -4473,11 +4497,16 @@
           message: "Recording illegal move #" + limit + " for " + offenderLabel + " will end the game immediately and declare " + winnerLabel + " the winner.",
           confirmText: "Confirm Loss",
           danger: true,
+          onCancel: () => {
+            if (wasRunning && TimerModule.state && TimerModule.state.status === "paused") {
+              TimerModule.resumeMatch();
+            }
+          },
           onConfirm: () => {
             if (!TimerModule.state || TimerModule.state.status === "finished") return;
             TimerModule.state.illegalMoves[offendingSide] = limit;
             TimerModule.state.penalties.push({
-              type: "second_illegal",
+              type: "final_illegal",
               offender: offendingSide,
               offenderName: offendingSide === "white" ? TimerModule.state.whiteName : TimerModule.state.blackName,
               beneficiary: winnerSide,
@@ -4944,7 +4973,8 @@
               incrementSec: st.incrementSec,
               startingPlayer: st.startingPlayer,
               whiteName: st.whiteName,
-              blackName: st.blackName
+              blackName: st.blackName,
+              illegalLimit: st.illegalLimit || 2
             });
           };
           this.openConfirm({
@@ -5007,42 +5037,72 @@
         const handleQuickIllegal = (side) => {
           const st = TimerModule.state;
           if (!st || st.status === "finished") return;
-          const limit = st.illegalLimit || 2;
-          const cur = st.illegalMoves[side] || 0;
+          if (!st.illegalMoves || typeof st.illegalMoves !== "object") st.illegalMoves = { white: 0, black: 0 };
+          const limit = st.illegalLimit === 3 ? 3 : 2;
+          const cur = Number(st.illegalMoves[side]) || 0;
           if (cur < limit - 1) {
             PenaltyModule.recordIllegalWarning(side);
           } else if (cur === limit - 1) {
             PenaltyModule.requestFinalIllegal(side);
           }
         };
-        document.getElementById("whiteQuickIllegalBtn").addEventListener("click", (e) => { e.stopPropagation(); handleQuickIllegal("white"); });
-        document.getElementById("blackQuickIllegalBtn").addEventListener("click", (e) => { e.stopPropagation(); handleQuickIllegal("black"); });
+        [
+          ["whiteQuickIllegalBtn", "white"],
+          ["blackQuickIllegalBtn", "black"],
+          ["clockWhitePenaltyPill", "white"],
+          ["clockBlackPenaltyPill", "black"]
+        ].forEach(([btnId, side]) => {
+          const el = document.getElementById(btnId);
+          if (!el) return;
+          el.addEventListener("pointerdown", (e) => { e.stopPropagation(); });
+          el.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            handleQuickIllegal(side);
+          });
+        });
 
-        // Per-Side Quick Win & Resign
+        // Per-Side Quick Win & Resign (Front clock stays clean: White Wins / Black Wins; History records Checkmate)
+        ["whiteQuickWinBtn", "blackQuickWinBtn", "whiteQuickResignBtn", "blackQuickResignBtn", "whiteQuickDrawBtn", "blackQuickDrawBtn"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener("pointerdown", (e) => { e.stopPropagation(); });
+        });
         document.getElementById("whiteQuickWinBtn").addEventListener("click", (e) => {
+          e.preventDefault();
           e.stopPropagation();
           const st = TimerModule.state;
           if (!st || st.status === "finished") return;
+          const wasRunning = st.status === "running";
+          if (wasRunning) TimerModule.pauseMatch();
           SoundModule.play("buttonClick");
           this.openConfirm({
-            title: "Declare White Winner?",
+            title: "White Wins?",
             message: "Confirm " + st.whiteName + " (White) wins this match.",
             confirmText: "White Wins",
             danger: false,
-            onConfirm: () => TimerModule.concludeGame("white", "Manual declaration", "1–0")
+            onCancel: () => {
+              if (wasRunning && TimerModule.state && TimerModule.state.status === "paused") TimerModule.resumeMatch();
+            },
+            onConfirm: () => TimerModule.concludeGame("white", "Checkmate (Black checkmated)", "1–0")
           });
         });
         document.getElementById("blackQuickWinBtn").addEventListener("click", (e) => {
+          e.preventDefault();
           e.stopPropagation();
           const st = TimerModule.state;
           if (!st || st.status === "finished") return;
+          const wasRunning = st.status === "running";
+          if (wasRunning) TimerModule.pauseMatch();
           SoundModule.play("buttonClick");
           this.openConfirm({
-            title: "Declare Black Winner?",
+            title: "Black Wins?",
             message: "Confirm " + st.blackName + " (Black) wins this match.",
             confirmText: "Black Wins",
             danger: false,
-            onConfirm: () => TimerModule.concludeGame("black", "Manual declaration", "0–1")
+            onCancel: () => {
+              if (wasRunning && TimerModule.state && TimerModule.state.status === "paused") TimerModule.resumeMatch();
+            },
+            onConfirm: () => TimerModule.concludeGame("black", "Checkmate (White checkmated)", "0–1")
           });
         });
         document.getElementById("whiteQuickResignBtn").addEventListener("click", (e) => {
@@ -5724,7 +5784,7 @@
                 ${rec.editedAt ? `<span class="px-1.5 py-0.5 rounded bg-[var(--gold)]/10 border border-[var(--gold)]/30 text-[10px] text-[var(--gold-bright)]">Edited</span>` : ""}
               </div>
               <div class="text-xs text-[var(--text-secondary)] flex items-center gap-2.5 flex-wrap">
-                <span>${rec.winnerSide === "draw" ? "Draw" : "Winner: " + this.escapeHtml(rec.winnerName)} (${this.escapeHtml(rec.reason)})</span>
+                <span>${rec.winnerSide === "draw" ? "Draw" : "Winner: " + this.escapeHtml(rec.winnerName)} (${this.escapeHtml(rec.reason === "Manual declaration" ? (rec.winnerSide === "white" ? "Checkmate (Black checkmated)" : "Checkmate (White checkmated)") : rec.reason)})</span>
                 <span>&bull; ${rec.totalMoves || 0} moves</span>
                 <span>&bull; ${durStr}</span>
                 ${totalPenalties > 0 ? `<span class="text-amber-300">&bull; ${totalPenalties} illegal</span>` : ""}
@@ -5915,7 +5975,14 @@
         this.activeDetailRecId = rec.id;
         const timeRange = this.formatHistoryTimeRange(rec);
         const penaltiesHtml = rec.penalties && rec.penalties.length > 0
-          ? rec.penalties.map(p => `<li class="text-xs text-amber-200">${p.offender === "white" ? "White" : "Black"} (${this.escapeHtml(p.offenderName)}) — ${p.type === "first_illegal" ? "1st Illegal Move (+2:00 to opponent)" : "2nd Illegal Move (Immediate Loss)"} at move ${p.moveNumber}</li>`).join("")
+          ? rec.penalties.map(p => {
+              const lim = p.limit || rec.illegalLimit || 2;
+              const cnt = p.count || (p.type === "first_illegal" || p.type === "warning_illegal" ? 1 : lim);
+              const ord = cnt === 1 ? "1st" : cnt === 2 ? "2nd" : cnt === 3 ? "3rd" : (cnt + "th");
+              const isFinal = p.type === "final_illegal" || p.type === "second_illegal" || cnt >= lim;
+              const desc = isFinal ? `${ord} Illegal Move (${cnt}/${lim}, Immediate Loss)` : `${ord} Illegal Move (${cnt}/${lim}, +2:00 to opponent)`;
+              return `<li class="text-xs text-amber-200">${p.offender === "white" ? "White" : "Black"} (${this.escapeHtml(p.offenderName)}) — ${desc} at move ${p.moveNumber}</li>`;
+            }).join("")
           : `<li class="text-xs text-[var(--text-muted)]">No illegal move penalties recorded</li>`;
 
         document.getElementById("historyDetailBody").innerHTML = `
@@ -5941,7 +6008,7 @@
           <div class="rounded-xl bg-[var(--bg-base)]/80 border border-[var(--border-subtle)] p-3.5 grid grid-cols-2 gap-2 text-xs">
             <div><span class="text-[var(--text-muted)]">Result:</span> <strong class="text-[var(--ivory)]">${this.escapeHtml(rec.result)}</strong></div>
             <div><span class="text-[var(--text-muted)]">Winner:</span> <strong class="text-[var(--ivory)]">${this.escapeHtml(rec.winnerName)}</strong></div>
-            <div><span class="text-[var(--text-muted)]">Reason:</span> <strong class="text-[var(--ivory)]">${this.escapeHtml(rec.reason)}</strong></div>
+            <div><span class="text-[var(--text-muted)]">Reason:</span> <strong class="text-[var(--ivory)]">${this.escapeHtml(rec.reason === "Manual declaration" ? (rec.winnerSide === "white" ? "Checkmate (Black checkmated)" : "Checkmate (White checkmated)") : rec.reason)}</strong></div>
             <div><span class="text-[var(--text-muted)]">Duration:</span> <strong class="text-[var(--ivory)]">${this.formatDuration(rec.durationSec || 0)}</strong></div>
             <div><span class="text-[var(--text-muted)]">Total Moves:</span> <strong class="text-[var(--ivory)]">${rec.totalMoves || 0}</strong></div>
             ${rec.editedAt ? `<div><span class="text-[var(--text-muted)]">Last Edited:</span> <strong class="text-[var(--gold-bright)]">${new Date(rec.editedAt).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", hour12: true })}</strong></div>` : ""}
@@ -6045,10 +6112,10 @@
 
       /* -------------------- MODALS & NOTIFICATIONS -------------------- */
       bindModals() {
-        document.getElementById("confirmCancelBtn").addEventListener("click", () => this.closeConfirm());
+        document.getElementById("confirmCancelBtn").addEventListener("click", () => this.closeConfirm(true));
         document.getElementById("confirmOkBtn").addEventListener("click", () => {
           const cb = this.confirmCallback;
-          this.closeConfirm();
+          this.closeConfirm(false);
           if (cb) cb();
         });
 
@@ -6097,7 +6164,8 @@
               incrementSec: st.incrementSec,
               startingPlayer: st.startingPlayer,
               whiteName: st.whiteName,
-              blackName: st.blackName
+              blackName: st.blackName,
+              illegalLimit: st.illegalLimit || 2
             });
           }
         });
@@ -6111,7 +6179,7 @@
         });
       },
 
-      openConfirm({ title, message, confirmText, danger, onConfirm }) {
+      openConfirm({ title, message, confirmText, danger, onConfirm, onCancel }) {
         document.getElementById("confirmModalTitle").textContent = title;
         document.getElementById("confirmModalMessage").textContent = message;
         const okBtn = document.getElementById("confirmOkBtn");
@@ -6119,19 +6187,23 @@
         okBtn.classList.toggle("btn-danger", !!danger);
         okBtn.classList.toggle("btn-gold", !danger);
         this.confirmCallback = onConfirm;
+        this.confirmCancelCallback = onCancel || null;
         document.getElementById("confirmModal").classList.add("open");
       },
 
-      closeConfirm() {
+      closeConfirm(runCancel) {
         document.getElementById("confirmModal").classList.remove("open");
+        const cancelCb = this.confirmCancelCallback;
         this.confirmCallback = null;
+        this.confirmCancelCallback = null;
+        if (runCancel && cancelCb) cancelCb();
       },
 
       showResultOverlay(st) {
         const res = st.result;
         if (!res) return;
         let headline = "MATCH DRAWN";
-        if (res.reason === "Second illegal move") {
+        if (res.reason && res.reason.toLowerCase().includes("illegal move")) {
           headline = res.winnerSide === "white" ? "BLACK HAS LOST" : "WHITE HAS LOST";
         } else if (res.winnerSide === "white") {
           headline = "WHITE WINS";
@@ -8651,11 +8723,11 @@
         const top = openModals[openModals.length - 1];
         top.classList.remove("open");
         if (top.id === "whatsNewModal") {
-          try { window.localStorage.setItem("shelby_chessclock_last_seen_version", "v22"); } catch (err) {}
+          try { window.localStorage.setItem("shelby_chessclock_last_seen_version", "v24"); } catch (err) {}
         }
       });
 
-      const APP_VERSION = "v22";
+      const APP_VERSION = "v24";
       const LAST_SEEN_KEY = "shelby_chessclock_last_seen_version";
       const whatsNewModal = document.getElementById("whatsNewModal");
       const closeWhatsNewBtn = document.getElementById("closeWhatsNewBtn");
@@ -8735,22 +8807,32 @@
       } catch (e) {}
 
       // ---- 2C. Illegal Move Limit (2 or 3) Sync ----
+      const illegalLimitBtns = [
+        ["homeIllegalLimit2", 2], ["homeIllegalLimit3", 3],
+        ["settingsIllegalLimit2", 2], ["settingsIllegalLimit3", 3],
+        ["customIllegalLimit2", 2], ["customIllegalLimit3", 3]
+      ];
       const syncIllegalLimitUI = () => {
         const lim = (SettingsModule.data && SettingsModule.data.illegalMoveLimit === 3) ? 3 : 2;
-        [["settingsIllegalLimit2", 2], ["settingsIllegalLimit3", 3], ["customIllegalLimit2", 2], ["customIllegalLimit3", 3]].forEach(([id, v]) => {
+        illegalLimitBtns.forEach(([id, v]) => {
           const el = document.getElementById(id);
           if (el) el.classList.toggle("btn-gold", lim === v);
         });
       };
-      [["settingsIllegalLimit2", 2], ["settingsIllegalLimit3", 3], ["customIllegalLimit2", 2], ["customIllegalLimit3", 3]].forEach(([id, v]) => {
+      illegalLimitBtns.forEach(([id, v]) => {
         const el = document.getElementById(id);
         if (el) {
           el.addEventListener("click", () => {
             SettingsModule.data.illegalMoveLimit = v;
             SettingsModule.save();
+            if (TimerModule.state && TimerModule.state.status === "ready") {
+              TimerModule.state.illegalLimit = v;
+              TimerModule.persistState();
+              UIModule.renderClockState(TimerModule.state);
+            }
             SoundModule.play("buttonClick");
             syncIllegalLimitUI();
-            UIModule.showBanner("Illegal Move Limit", "Set to " + v + " illegal moves for new games.", "gold");
+            UIModule.showBanner("Illegal Move Limit", "Set to " + v + " illegal moves (forfeit on #" + v + ").", "gold");
           });
         }
       });

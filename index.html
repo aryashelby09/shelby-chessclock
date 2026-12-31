@@ -1991,7 +1991,12 @@
             </button>
           </div>
           <div class="flex items-center justify-between pt-1">
-            <button id="syncClocksBtn" class="text-xs text-[var(--gold)] hover:underline">Mirror White time to Black</button>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs text-[var(--text-secondary)]">Illegal Move Limit:</span>
+              <button type="button" id="customIllegalLimit2" class="btn-luxury btn-gold px-2.5 py-1 text-xs">2 Moves (FIDE)</button>
+              <button type="button" id="customIllegalLimit3" class="btn-luxury px-2.5 py-1 text-xs">3 Moves (Club)</button>
+              <button id="syncClocksBtn" class="text-xs text-[var(--gold)] hover:underline ml-1">Mirror White time to Black</button>
+            </div>
             <button id="startCustomMatchBtn" class="btn-luxury btn-gold px-5 py-2.5 text-sm">Launch Custom Clock</button>
           </div>
         </div>
@@ -2016,6 +2021,10 @@
           <button id="flipTopBtn" class="btn-luxury px-2.5 py-1.5 text-xs" title="Rotate Top Clock 180° for Opposite Player">
             <svg class="w-4 h-4 text-[var(--gold)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6"/><path d="M12 16v6"/><path d="M4.93 10.93l1.41 1.41"/><path d="M17.66 11.66l1.41 1.41"/><rect x="6" y="7" width="12" height="10" rx="2"/></svg>
             <span class="hidden sm:inline" id="flipTopLabel">Opposite</span>
+          </button>
+          <button id="clockShareGameBtn" class="btn-luxury px-2.5 py-1.5 text-xs text-[var(--gold-bright)] border-[var(--gold)]/45" title="Share Live Game to Continue on Another Phone">
+            <svg class="w-4 h-4 text-[var(--gold-bright)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span class="hidden sm:inline">Hand-Off</span>
           </button>
           <button id="swapSidesBtn" class="btn-luxury px-2.5 py-1.5 text-xs" title="Swap Clock Sides">
             <svg class="w-4 h-4 text-[var(--gold)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
@@ -2189,6 +2198,18 @@
           <div class="text-[11px] font-semibold uppercase tracking-wider text-[var(--gold-bright)]">Chessboard Theme (10 Styles)</div>
           <div id="settingsBoardThemeGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
         </div>
+
+        <!-- Match Rules: Illegal Move Limit -->
+        <div class="flex items-center justify-between flex-wrap gap-3 pt-2 border-t border-[var(--border-subtle)]">
+          <div>
+            <div class="text-xs font-semibold text-[var(--ivory)]">Illegal Move Limit</div>
+            <div class="text-[11px] text-[var(--text-secondary)]">Choose whether a player loses on their 2nd or 3rd illegal move (+2:00 penalty on earlier ones)</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="settingsIllegalLimit2" class="btn-luxury btn-gold px-3 py-1.5 text-xs">2 Illegal Moves</button>
+            <button type="button" id="settingsIllegalLimit3" class="btn-luxury px-3 py-1.5 text-xs">3 Illegal Moves</button>
+          </div>
+        </div>
       </div>
 
       <!-- Sound Pack Selection -->
@@ -2298,11 +2319,16 @@
           </div>
           <p class="text-xs text-[var(--text-secondary)]">Complete local archive of played games, move counts, and illegal move penalties</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+          <button id="historyImportSharedBtn" class="btn-luxury px-3 py-2 text-xs text-[var(--gold-bright)] border-[var(--gold)]/40">Resume / Import</button>
+          <button id="openAdminVaultBtn" class="btn-luxury px-3 py-2 text-xs text-amber-200 border-amber-400/40" title="Admin Key Vault — All Players Results">Admin Vault</button>
           <button id="clearHistoryBtn" class="btn-luxury px-3 py-2 text-xs text-red-300 border-red-500/35">Clear All</button>
           <button id="historyBackBtn" class="btn-luxury px-3.5 py-2 text-xs">Back</button>
         </div>
       </div>
+
+      <!-- Live Score Card & Player Leaderboard -->
+      <div id="historyScorecardPanel" class="luxury-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5 border-[var(--gold)]/35"></div>
 
       <!-- Search & Filter Bar -->
       <div class="luxury-panel rounded-2xl p-4 flex flex-col sm:flex-row gap-3">
@@ -2717,10 +2743,11 @@
 
       <div id="resSummaryRow" class="text-xs text-[var(--text-secondary)] flex items-center justify-center gap-4 flex-wrap"></div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1">
-        <button id="resultRematchBtn" class="btn-luxury btn-gold py-3 text-sm col-span-2 sm:col-span-1">Rematch</button>
-        <button id="resultHistoryBtn" class="btn-luxury py-3 text-sm">View History</button>
-        <button id="resultHomeBtn" class="btn-luxury py-3 text-sm">New Match</button>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="resultShareBackBtn" class="btn-luxury py-2.5 text-xs text-[var(--gold-bright)] border-[var(--gold)]/45 col-span-2">Share Result Card / Save to Original Phone</button>
+        <button id="resultRematchBtn" class="btn-luxury btn-gold py-2.5 text-sm col-span-2">Rematch</button>
+        <button id="resultHistoryBtn" class="btn-luxury py-2.5 text-xs">View History</button>
+        <button id="resultHomeBtn" class="btn-luxury py-2.5 text-xs">New Match</button>
       </div>
     </div>
   </div>
@@ -2731,6 +2758,7 @@
       <div class="flex items-center justify-between gap-2">
         <h3 class="font-serif-luxury text-2xl font-semibold text-[var(--ivory)]">Match Record</h3>
         <div class="flex items-center gap-2">
+          <button id="historyDetailShareBtn" class="btn-luxury px-2.5 py-1.5 text-xs text-[var(--gold-bright)] border-[var(--gold)]/40">Share Card</button>
           <button id="historyDetailEditBtn" class="btn-luxury btn-gold px-3 py-1.5 text-xs">Edit</button>
           <button id="closeHistoryDetailBtn" class="btn-luxury px-3 py-1.5 text-xs">Close</button>
         </div>
@@ -2833,21 +2861,116 @@
     </div>
   </div>
 
+  <!-- ==================== SHARE / CONTINUE ON ANOTHER PHONE MODAL ==================== -->
+  <div id="shareGameModal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-card luxury-panel mirror-glass rounded-3xl max-w-md w-full p-5 sm:p-6 flex flex-col gap-4 border-[var(--gold)]/60 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 id="shareModalTitle" class="font-serif-luxury text-xl sm:text-2xl font-semibold text-[var(--ivory)]">Continue on Another Phone</h3>
+          <p id="shareModalSub" class="text-[11px] text-[var(--text-secondary)]">Clock is paused safely. Send this link to pick up right where you left off.</p>
+        </div>
+        <button id="closeShareModalBtn" class="btn-luxury px-3 py-1.5 text-xs">Close</button>
+      </div>
+      <div class="rounded-2xl bg-[var(--bg-base)]/85 border border-[var(--border-subtle)] p-3.5 flex flex-col gap-2">
+        <div class="text-[10px] uppercase tracking-wider text-[var(--gold-bright)] font-semibold">Shareable Link</div>
+        <textarea id="shareLinkOutput" rows="3" readonly class="w-full rounded-xl bg-[#161412] border border-[var(--border-subtle)] p-2.5 font-clock text-[11px] text-[var(--ivory)] resize-none focus:outline-none"></textarea>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button id="shareNativeBtn" class="btn-luxury btn-gold py-2 text-xs font-semibold">Share (WhatsApp / App)</button>
+          <button id="shareCopyLinkBtn" class="btn-luxury py-2 text-xs">Copy Link</button>
+        </div>
+      </div>
+      <div class="text-[11px] text-[var(--text-secondary)] leading-relaxed">
+        When the match finishes on the other phone, tap <strong class="text-[var(--ivory)]">Share Result Card / Save to Original Phone</strong> to send the finished match straight back into your History.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== IMPORT / RESUME SHARED GAME OR RESULT MODAL ==================== -->
+  <div id="importSharedModal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-card luxury-panel mirror-glass rounded-3xl max-w-md w-full p-5 sm:p-6 flex flex-col gap-4 border-[var(--gold)]/60">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-serif-luxury text-xl font-semibold text-[var(--ivory)]">Resume Game or Import Result</h3>
+          <p class="text-[11px] text-[var(--text-secondary)]">Paste a Shelby Hand-Off link, Result link, or Backup JSON</p>
+        </div>
+        <button id="closeImportSharedBtn" class="btn-luxury px-3 py-1.5 text-xs">Close</button>
+      </div>
+      <textarea id="importSharedInput" rows="4" placeholder="Paste #resume=... link, #import-result=... link, or JSON..." class="w-full rounded-xl bg-[#161412] border border-[var(--border-subtle)] p-3 font-clock text-xs text-[var(--ivory)] focus:outline-none focus:border-[var(--gold)]"></textarea>
+      <div class="flex items-center justify-end gap-2">
+        <button id="cancelImportSharedBtn" class="btn-luxury px-4 py-2 text-xs">Cancel</button>
+        <button id="applyImportSharedBtn" class="btn-luxury btn-gold px-5 py-2 text-xs font-semibold">Load / Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN KEY VAULT MODAL (ALL PLAYERS RESULTS) ==================== -->
+  <div id="adminVaultModal" class="modal-backdrop fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-card luxury-panel mirror-glass rounded-3xl max-w-2xl w-full p-5 sm:p-6 flex flex-col gap-4 border-[var(--gold)]/65 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--gold-bright)]">Admin Access</div>
+          <h3 class="font-serif-luxury text-2xl font-semibold text-[var(--ivory)]">Master Results Vault</h3>
+        </div>
+        <button id="closeAdminVaultBtn" class="btn-luxury px-3 py-1.5 text-xs">Close</button>
+      </div>
+
+      <!-- Locked State -->
+      <div id="adminVaultLocked" class="flex flex-col gap-3 rounded-2xl bg-[var(--bg-base)]/85 border border-[var(--border-subtle)] p-4">
+        <p class="text-xs text-[var(--text-secondary)]">Enter your Admin Key to view all player result cards, master standings, and cloud sync settings. Default key: <code class="text-[var(--gold-bright)]">SHELBY-ADMIN</code></p>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="adminKeyInput" type="password" placeholder="Enter Admin Key..." class="flex-1 rounded-xl bg-[#161412] border border-[var(--border-subtle)] px-3.5 py-2.5 text-sm text-[var(--ivory)] focus:outline-none focus:border-[var(--gold)]" />
+          <button id="adminUnlockBtn" class="btn-luxury btn-gold px-5 py-2.5 text-xs font-semibold shrink-0">Unlock Vault</button>
+        </div>
+        <div id="adminKeyError" class="hidden text-xs text-red-300">Incorrect Admin Key. Try again.</div>
+      </div>
+
+      <!-- Unlocked State -->
+      <div id="adminVaultUnlocked" class="hidden flex-col gap-4">
+        <!-- Admin Summary + Filter + Actions -->
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <input id="adminSearchInput" type="text" placeholder="Filter by any player name..." class="flex-1 min-w-[180px] rounded-xl bg-[#161412] border border-[var(--border-subtle)] px-3 py-2 text-xs text-[var(--ivory)] focus:outline-none focus:border-[var(--gold)]" />
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button id="adminExportJsonBtn" class="btn-luxury px-3 py-2 text-xs text-[var(--gold-bright)]">Export All JSON</button>
+            <button id="adminLockBtn" class="btn-luxury px-3 py-2 text-xs text-red-300 border-red-500/35">Lock</button>
+          </div>
+        </div>
+
+        <!-- Optional Free Cloud Sync (Firebase Realtime DB) + Change Admin Key -->
+        <div class="rounded-2xl bg-[var(--bg-base)]/80 border border-[var(--border-subtle)] p-3.5 flex flex-col gap-2.5 text-xs">
+          <div class="font-semibold text-[var(--gold-bright)]">Optional Live Cloud Sync (All Phones Automatically)</div>
+          <p class="text-[11px] text-[var(--text-secondary)]">Paste a free Firebase Realtime DB URL (e.g. <code>https://your-app.firebaseio.com/shelby_results.json</code>) to auto-collect finished matches from every phone using your link, or use Share Result Links offline.</p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="adminCloudUrlInput" type="url" placeholder="https://your-project.firebaseio.com/shelby_results.json" class="flex-1 rounded-xl bg-[#161412] border border-[var(--border-subtle)] px-3 py-2 text-xs text-[var(--ivory)] focus:outline-none focus:border-[var(--gold)]" />
+            <button id="adminSaveCloudBtn" class="btn-luxury px-3 py-2 text-xs shrink-0">Save URL</button>
+            <button id="adminCloudSyncBtn" class="btn-luxury btn-gold px-3.5 py-2 text-xs shrink-0">Sync Cloud</button>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2 pt-1 border-t border-[var(--border-subtle)]">
+            <input id="adminNewKeyInput" type="text" placeholder="Change Admin Key (min 4 chars)..." class="flex-1 rounded-xl bg-[#161412] border border-[var(--border-subtle)] px-3 py-1.5 text-xs text-[var(--ivory)] focus:outline-none focus:border-[var(--gold)]" />
+            <button id="adminUpdateKeyBtn" class="btn-luxury px-3 py-1.5 text-xs shrink-0">Update Key</button>
+          </div>
+        </div>
+
+        <!-- Master Results Cards Container -->
+        <div id="adminResultsContainer" class="flex flex-col gap-2.5 max-h-[46vh] overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== ONE-TIME WHAT'S NEW POPUP (SHOWN ONCE AFTER UPDATE) ==================== -->
   <div id="whatsNewModal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="modal-card luxury-panel mirror-glass rounded-3xl max-w-md w-full p-5 sm:p-6 flex flex-col gap-4 border-[var(--gold)]/65">
       <div class="flex items-center gap-3">
         <img src="data:image/jpeg;base64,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" alt="Shelby ChessClock" class="w-11 h-11 rounded-2xl object-cover border border-[var(--gold)]/60 shadow-lg shrink-0" />
         <div>
-          <div class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--gold-bright)]">Updated to v18</div>
+          <div class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--gold-bright)]">Updated to v19</div>
           <h3 class="font-serif-luxury text-xl sm:text-2xl font-semibold text-[var(--ivory)]">What&apos;s New in Shelby</h3>
         </div>
       </div>
       <ul class="rounded-2xl bg-[var(--bg-base)]/80 border border-[var(--border-subtle)] p-4 text-xs text-[var(--text-secondary)] space-y-2 leading-relaxed list-disc pl-6">
-        <li><strong class="text-[var(--ivory)]">Lichess Game Import:</strong> Fetch &amp; review your recent Lichess games by username right alongside Chess.com and PGN.</li>
-        <li><strong class="text-[var(--ivory)]">6 Piece Sets &amp; 10 Board Themes:</strong> Switch live between <em>Wizard&apos;s Stone</em>, <em>Carved Wood 3D</em>, <em>Arcane Gold</em>, <em>Crystal Glass</em>, <em>Neo Staunton</em>, and 10 tournament &amp; marble boards in Settings or Review.</li>
-        <li><strong class="text-[var(--ivory)]">8 Luxury App Themes:</strong> Added Emerald Sovereign, Crimson Velvet, Midnight Sapphire, and Arcane Amethyst.</li>
-        <li><strong class="text-[var(--ivory)]">Safe Zero-Loss Updates:</strong> Your match history, custom audio, settings, and saved reviews are preserved safely across every update.</li>
+        <li><strong class="text-[var(--ivory)]">Time Taken Per Player &amp; Score Card:</strong> History now tracks exact thinking time spent by White &amp; Black plus a live Player Scoreboard.</li>
+        <li><strong class="text-[var(--ivory)]">2 or 3 Illegal Moves Option:</strong> Pick FIDE (2) or Club (3) illegal move limits in Settings or Custom Match.</li>
+        <li><strong class="text-[var(--ivory)]">Cross-Phone Hand-Off &amp; Result Save:</strong> Tap <em>Hand-Off</em> mid-game to continue on another phone, then send the finished result straight back into your History.</li>
+        <li><strong class="text-[var(--ivory)]">Admin Key Vault:</strong> Unlock all player result cards and optional live Firebase Cloud Sync using your Admin Key.</li>
       </ul>
       <div class="flex items-center justify-end">
         <button id="closeWhatsNewBtn" class="btn-luxury btn-gold px-5 py-2 text-xs font-semibold">Got It</button>
@@ -2972,6 +3095,7 @@
       theme: "walnut",
       boardTheme: "green",
       pieceTheme: "neo",
+      illegalMoveLimit: 2,
       lastPreset: "10",
       incrementSec: 0,
       custom: {
@@ -3641,6 +3765,9 @@
           whiteMoves: 0,
           blackMoves: 0,
           totalMoves: 0,
+          whiteTimeTakenMs: 0,
+          blackTimeTakenMs: 0,
+          illegalLimit: (config.illegalLimit === 3 || (SettingsModule.data && SettingsModule.data.illegalMoveLimit === 3)) ? 3 : 2,
           illegalMoves: { white: 0, black: 0 },
           penalties: [],
           pendingDrawOffer: null, // null | "white" | "black" (who offered)
@@ -3730,17 +3857,24 @@
         this.state.turnAnchorPerf = nowPerf;
         this.state.turnAnchorEpoch = nowEpoch;
         this.state.turnAnchorRemainingMs = side === "white" ? this.state.whiteMs : this.state.blackMs;
+        if (typeof this.state.whiteTimeTakenMs !== "number") this.state.whiteTimeTakenMs = 0;
+        if (typeof this.state.blackTimeTakenMs !== "number") this.state.blackTimeTakenMs = 0;
+        this.state.turnAnchorTakenMs = side === "white" ? this.state.whiteTimeTakenMs : this.state.blackTimeTakenMs;
       },
 
       syncCurrentClock() {
         if (!this.state || this.state.status !== "running" || this.state.turnAnchorPerf === null) return;
         const nowPerf = performance.now();
         const elapsed = Math.max(0, nowPerf - this.state.turnAnchorPerf);
+        const actualSpent = Math.min(this.state.turnAnchorRemainingMs, elapsed);
         const remaining = Math.max(0, this.state.turnAnchorRemainingMs - elapsed);
+        const baseTaken = typeof this.state.turnAnchorTakenMs === "number" ? this.state.turnAnchorTakenMs : 0;
         if (this.state.activePlayer === "white") {
           this.state.whiteMs = remaining;
+          this.state.whiteTimeTakenMs = baseTaken + actualSpent;
         } else {
           this.state.blackMs = remaining;
+          this.state.blackTimeTakenMs = baseTaken + actualSpent;
         }
       },
 
@@ -3750,13 +3884,16 @@
         const nowPerf = performance.now();
         const wallElapsed = Math.max(0, nowEpoch - this.state.turnAnchorEpoch);
         const perfElapsed = this.state.turnAnchorPerf !== null ? Math.max(0, nowPerf - this.state.turnAnchorPerf) : wallElapsed;
-        // If browser suspended performance.now() or backgrounded significantly, trust wallElapsed
         if (Math.abs(wallElapsed - perfElapsed) > 350) {
+          const actualSpent = Math.min(this.state.turnAnchorRemainingMs, wallElapsed);
           const remaining = Math.max(0, this.state.turnAnchorRemainingMs - wallElapsed);
+          const baseTaken = typeof this.state.turnAnchorTakenMs === "number" ? this.state.turnAnchorTakenMs : 0;
           if (this.state.activePlayer === "white") {
             this.state.whiteMs = remaining;
+            this.state.whiteTimeTakenMs = baseTaken + actualSpent;
           } else {
             this.state.blackMs = remaining;
+            this.state.blackTimeTakenMs = baseTaken + actualSpent;
           }
           this.anchorActiveTurn(nowPerf, nowEpoch);
         }
@@ -3944,6 +4081,9 @@
           blackInitialMs: this.state.blackInitialMs,
           finalWhiteMs: Math.round(this.state.whiteMs),
           finalBlackMs: Math.round(this.state.blackMs),
+          whiteTimeTakenMs: Math.round(typeof this.state.whiteTimeTakenMs === "number" ? this.state.whiteTimeTakenMs : Math.max(0, this.state.whiteInitialMs - this.state.whiteMs)),
+          blackTimeTakenMs: Math.round(typeof this.state.blackTimeTakenMs === "number" ? this.state.blackTimeTakenMs : Math.max(0, this.state.blackInitialMs - this.state.blackMs)),
+          illegalLimit: this.state.illegalLimit || 2,
           whiteMoves: this.state.whiteMoves,
           blackMoves: this.state.blackMoves,
           totalMoves: this.state.totalMoves,
@@ -3960,6 +4100,8 @@
         };
 
         HistoryModule.add(historyEntry);
+        this.lastFinishedEntry = historyEntry;
+        if (typeof AdminCloudModule !== "undefined") AdminCloudModule.pushResultSilently(historyEntry);
         StorageModule.remove(StorageModule.KEYS.ACTIVE_GAME);
 
         if (soundOverride) {
@@ -4057,15 +4199,18 @@
     const PenaltyModule = {
       PENALTY_MS: 2 * 60 * 1000, // 2 minutes = 120,000 ms
 
-      recordFirstIllegal(offendingSide) {
+      recordIllegalWarning(offendingSide) {
         const st = TimerModule.state;
         if (!st || st.status === "finished") return false;
-        if (st.illegalMoves[offendingSide] >= 1) return false; // Prevent duplicate penalty
+        const limit = st.illegalLimit || 2;
+        const nextCount = (st.illegalMoves[offendingSide] || 0) + 1;
+        if (nextCount >= limit) return false;
 
-        st.illegalMoves[offendingSide] = 1;
+        st.illegalMoves[offendingSide] = nextCount;
         const opponentSide = offendingSide === "white" ? "black" : "white";
         const offenderName = offendingSide === "white" ? st.whiteName : st.blackName;
         const opponentName = opponentSide === "white" ? st.whiteName : st.blackName;
+        const ord = nextCount === 1 ? "1st" : "2nd";
 
         st.penalties.push({
           type: "first_illegal",
@@ -4074,40 +4219,42 @@
           beneficiary: opponentSide,
           addedMs: this.PENALTY_MS,
           moveNumber: st.totalMoves,
+          count: nextCount,
+          limit,
           timestamp: new Date().toISOString()
         });
 
-        // Add +2:00 to opponent without switching turns or counting a move
         TimerModule.addTimeToPlayer(opponentSide, this.PENALTY_MS);
-
         SoundModule.play("firstIllegal");
         setTimeout(() => SoundModule.play("twoMinPenalty"), 260);
 
         UIModule.showBanner(
-          (offendingSide === "white" ? "White" : "Black") + " — 1st Illegal Move (1/2)",
+          (offendingSide === "white" ? "White" : "Black") + " — " + ord + " Illegal Move (" + nextCount + "/" + limit + ")",
           offenderName + " penalized. +2:00 added to " + opponentName + ".",
           "amber"
         );
         return true;
       },
 
-      requestSecondIllegal(offendingSide) {
+      requestFinalIllegal(offendingSide) {
         const st = TimerModule.state;
         if (!st || st.status === "finished") return;
-        if (st.illegalMoves[offendingSide] < 1 || st.illegalMoves[offendingSide] >= 2) return;
+        const limit = st.illegalLimit || 2;
+        if ((st.illegalMoves[offendingSide] || 0) < limit - 1 || st.illegalMoves[offendingSide] >= limit) return;
 
         const offenderLabel = offendingSide === "white" ? "White (" + st.whiteName + ")" : "Black (" + st.blackName + ")";
         const winnerSide = offendingSide === "white" ? "black" : "white";
         const winnerLabel = winnerSide === "white" ? "White (" + st.whiteName + ")" : "Black (" + st.blackName + ")";
+        const ordWord = limit === 3 ? "Third" : "Second";
 
         UIModule.openConfirm({
-          title: "Confirm Second Illegal Move",
-          message: "Recording a second illegal move for " + offenderLabel + " will end the game immediately and declare " + winnerLabel + " the winner.",
+          title: "Confirm " + ordWord + " Illegal Move (" + limit + "/" + limit + ")",
+          message: "Recording illegal move #" + limit + " for " + offenderLabel + " will end the game immediately and declare " + winnerLabel + " the winner.",
           confirmText: "Confirm Loss",
           danger: true,
           onConfirm: () => {
             if (!TimerModule.state || TimerModule.state.status === "finished") return;
-            TimerModule.state.illegalMoves[offendingSide] = 2;
+            TimerModule.state.illegalMoves[offendingSide] = limit;
             TimerModule.state.penalties.push({
               type: "second_illegal",
               offender: offendingSide,
@@ -4115,11 +4262,13 @@
               beneficiary: winnerSide,
               addedMs: 0,
               moveNumber: TimerModule.state.totalMoves,
+              count: limit,
+              limit,
               timestamp: new Date().toISOString()
             });
             SoundModule.play("secondIllegal");
             const score = winnerSide === "white" ? "1–0" : "0–1";
-            TimerModule.concludeGame(winnerSide, "Second illegal move", score, "defeat");
+            TimerModule.concludeGame(winnerSide, ordWord + " illegal move", score, "defeat");
           }
         });
       }
@@ -4613,10 +4762,12 @@
         const handleQuickIllegal = (side) => {
           const st = TimerModule.state;
           if (!st || st.status === "finished") return;
-          if (st.illegalMoves[side] === 0) {
-            PenaltyModule.recordFirstIllegal(side);
-          } else if (st.illegalMoves[side] === 1) {
-            PenaltyModule.requestSecondIllegal(side);
+          const limit = st.illegalLimit || 2;
+          const cur = st.illegalMoves[side] || 0;
+          if (cur < limit - 1) {
+            PenaltyModule.recordIllegalWarning(side);
+          } else if (cur === limit - 1) {
+            PenaltyModule.requestFinalIllegal(side);
           }
         };
         document.getElementById("whiteQuickIllegalBtn").addEventListener("click", (e) => { e.stopPropagation(); handleQuickIllegal("white"); });
@@ -4856,22 +5007,23 @@
         document.getElementById("clockBlackIncLabel").textContent = "+" + st.incrementSec + "s";
 
         // Illegal counters
-        document.getElementById("clockWhitePenaltyPill").textContent = "Illegal: " + st.illegalMoves.white + "/2";
-        document.getElementById("clockBlackPenaltyPill").textContent = "Illegal: " + st.illegalMoves.black + "/2";
+        const illLim = st.illegalLimit || 2;
+        document.getElementById("clockWhitePenaltyPill").textContent = "Illegal: " + st.illegalMoves.white + "/" + illLim;
+        document.getElementById("clockBlackPenaltyPill").textContent = "Illegal: " + st.illegalMoves.black + "/" + illLim;
         const finished = st.status === "finished";
 
         // Per-side 1-click quick buttons & incoming Draw Offer banners
         const wqIll = document.getElementById("whiteQuickIllegalBtn");
         const bqIll = document.getElementById("blackQuickIllegalBtn");
-        wqIll.disabled = finished || st.illegalMoves.white >= 2;
-        wqIll.textContent = st.illegalMoves.white === 0 ? "Illegal 0/2" : st.illegalMoves.white === 1 ? "Illegal 1/2 !" : "Out 2/2";
-        wqIll.classList.toggle("btn-illegal-danger", st.illegalMoves.white >= 1);
-        wqIll.classList.toggle("btn-illegal-quick", st.illegalMoves.white === 0);
+        wqIll.disabled = finished || st.illegalMoves.white >= illLim;
+        wqIll.textContent = st.illegalMoves.white >= illLim ? ("Out " + illLim + "/" + illLim) : ("Illegal " + st.illegalMoves.white + "/" + illLim + (st.illegalMoves.white === illLim - 1 ? " !" : ""));
+        wqIll.classList.toggle("btn-illegal-danger", st.illegalMoves.white >= illLim - 1);
+        wqIll.classList.toggle("btn-illegal-quick", st.illegalMoves.white < illLim - 1);
 
-        bqIll.disabled = finished || st.illegalMoves.black >= 2;
-        bqIll.textContent = st.illegalMoves.black === 0 ? "Illegal 0/2" : st.illegalMoves.black === 1 ? "Illegal 1/2 !" : "Out 2/2";
-        bqIll.classList.toggle("btn-illegal-danger", st.illegalMoves.black >= 1);
-        bqIll.classList.toggle("btn-illegal-quick", st.illegalMoves.black === 0);
+        bqIll.disabled = finished || st.illegalMoves.black >= illLim;
+        bqIll.textContent = st.illegalMoves.black >= illLim ? ("Out " + illLim + "/" + illLim) : ("Illegal " + st.illegalMoves.black + "/" + illLim + (st.illegalMoves.black === illLim - 1 ? " !" : ""));
+        bqIll.classList.toggle("btn-illegal-danger", st.illegalMoves.black >= illLim - 1);
+        bqIll.classList.toggle("btn-illegal-quick", st.illegalMoves.black < illLim - 1);
 
         ["whiteQuickWinBtn", "whiteQuickDrawBtn", "whiteQuickResignBtn", "blackQuickWinBtn", "blackQuickDrawBtn", "blackQuickResignBtn"].forEach(id => {
           document.getElementById(id).disabled = finished;
@@ -4958,7 +5110,7 @@
             btn.addEventListener("click", () => {
               SettingsModule.applyTheme(btn.dataset.sappTheme, true);
               SoundModule.play("buttonClick");
-              this.syncHomeFromSettings();
+              this.syncHomeUI();
             });
           });
         }
@@ -5255,6 +5407,7 @@
           btn.classList.toggle("btn-gold", btn.dataset.hfilter === this.historyFilter);
         });
 
+        this.renderHistoryScorecard();
         const search = document.getElementById("historySearchInput").value;
         const items = HistoryModule.query(search, this.historyFilter);
         const container = document.getElementById("historyList");
@@ -5289,6 +5442,10 @@
           const durStr = this.formatDuration(rec.durationSec || 0);
           const wLeft = TimerModule.formatTime(rec.finalWhiteMs || 0);
           const bLeft = TimerModule.formatTime(rec.finalBlackMs || 0);
+          const wTakenMs = typeof rec.whiteTimeTakenMs === "number" ? rec.whiteTimeTakenMs : Math.max(0, (rec.whiteInitialMs || 0) - (rec.finalWhiteMs || 0));
+          const bTakenMs = typeof rec.blackTimeTakenMs === "number" ? rec.blackTimeTakenMs : Math.max(0, (rec.blackInitialMs || 0) - (rec.finalBlackMs || 0));
+          const wTakenStr = this.formatDuration(Math.round(wTakenMs / 1000));
+          const bTakenStr = this.formatDuration(Math.round(bTakenMs / 1000));
           const totalPenalties = (rec.illegalMoves ? (rec.illegalMoves.white + rec.illegalMoves.black) : 0);
 
           const card = document.createElement("div");
@@ -5312,7 +5469,7 @@
                   <svg class="w-3.5 h-3.5 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
                   ${datePart}${timeSpanStr ? " • " + timeSpanStr : ""}
                 </span>
-                <span class="font-clock text-[var(--text-muted)]">Clocks: W ${wLeft} · B ${bLeft}</span>
+                <span class="font-clock text-emerald-300/90">Time Taken: W ${wTakenStr} · B ${bTakenStr}</span><span class="font-clock text-[var(--text-muted)]">Left: W ${wLeft} · B ${bLeft}</span>
               </div>
               ${rec.note ? `<div class="text-[11px] italic text-[var(--text-secondary)]/90 truncate max-w-full">“${this.escapeHtml(rec.note)}”</div>` : ""}
             </div>
@@ -5349,6 +5506,74 @@
           });
         });
         container.appendChild(frag);
+      },
+
+      renderHistoryScorecard() {
+        const panel = document.getElementById("historyScorecardPanel");
+        if (!panel) return;
+        const recs = HistoryModule.records || [];
+        const total = recs.length;
+        const wWins = recs.filter(r => r.winnerSide === "white").length;
+        const bWins = recs.filter(r => r.winnerSide === "black").length;
+        const draws = recs.filter(r => r.winnerSide === "draw").length;
+
+        const players = {};
+        const ensureP = (name) => {
+          const clean = (name || "Player").trim() || "Player";
+          const key = clean.toLowerCase();
+          if (!players[key]) players[key] = { name: clean, g: 0, w: 0, l: 0, d: 0, takenSec: 0 };
+          return players[key];
+        };
+        recs.forEach(r => {
+          const wp = ensureP(r.whiteName);
+          const bp = ensureP(r.blackName);
+          wp.g++; bp.g++;
+          const wt = typeof r.whiteTimeTakenMs === "number" ? r.whiteTimeTakenMs : Math.max(0, (r.whiteInitialMs || 0) - (r.finalWhiteMs || 0));
+          const bt = typeof r.blackTimeTakenMs === "number" ? r.blackTimeTakenMs : Math.max(0, (r.blackInitialMs || 0) - (r.finalBlackMs || 0));
+          wp.takenSec += Math.round(wt / 1000);
+          bp.takenSec += Math.round(bt / 1000);
+          if (r.winnerSide === "white") { wp.w++; bp.l++; }
+          else if (r.winnerSide === "black") { bp.w++; wp.l++; }
+          else { wp.d++; bp.d++; }
+        });
+        const ranked = Object.values(players).sort((a, b) => (b.w + b.d * 0.5) - (a.w + a.d * 0.5) || b.g - a.g).slice(0, 6);
+
+        const rowsHtml = ranked.length ? ranked.map((p, idx) => {
+          const pts = p.w + p.d * 0.5;
+          const pct = p.g > 0 ? Math.round((pts / p.g) * 100) : 0;
+          return `
+            <div class="grid grid-cols-12 items-center text-xs py-1.5 border-t border-[var(--border-subtle)]/60">
+              <div class="col-span-5 font-semibold text-[var(--ivory)] truncate">${idx + 1}. ${this.escapeHtml(p.name)}</div>
+              <div class="col-span-3 font-clock text-center text-[var(--text-secondary)]">${p.w}W-${p.l}L-${p.d}D</div>
+              <div class="col-span-2 font-clock text-center text-[var(--gold-bright)] font-semibold">${pts}</div>
+              <div class="col-span-2 font-clock text-right text-emerald-300">${pct}%</div>
+            </div>
+          `;
+        }).join("") : `<div class="text-xs text-[var(--text-muted)] pt-1">Play or import a match to build your live player score card.</div>`;
+
+        panel.innerHTML = `
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <div class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--gold-bright)]">Match Score Card</div>
+              <div class="font-serif-luxury text-lg font-semibold text-[var(--ivory)]">Overall Standings &amp; Player Board</div>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-clock">
+              <span class="px-2.5 py-1 rounded-lg bg-[var(--bg-base)] border border-[var(--border-subtle)] text-[var(--ivory)]">${total} Games</span>
+              <span class="px-2 py-1 rounded-lg bg-white/10 text-[var(--ivory)]">W ${wWins}</span>
+              <span class="px-2 py-1 rounded-lg bg-black/40 border border-white/15 text-[var(--text-secondary)]">B ${bWins}</span>
+              <span class="px-2 py-1 rounded-lg bg-amber-500/15 text-amber-200">D ${draws}</span>
+            </div>
+          </div>
+          <div class="rounded-xl bg-[var(--bg-base)]/75 border border-[var(--border-subtle)] px-3 py-2">
+            <div class="grid grid-cols-12 text-[10px] uppercase tracking-wider text-[var(--text-muted)] pb-1">
+              <div class="col-span-5">Player</div>
+              <div class="col-span-3 text-center">W-L-D</div>
+              <div class="col-span-2 text-center">Pts</div>
+              <div class="col-span-2 text-right">Win%</div>
+            </div>
+            ${rowsHtml}
+          </div>
+        `;
       },
 
       formatHistoryTimeRange(rec) {
@@ -5410,14 +5635,16 @@
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div class="rounded-xl bg-[var(--bg-base)]/80 border border-[var(--border-subtle)] p-3">
-              <div class="text-[11px] text-[var(--text-muted)]">Final White Clock</div>
-              <div class="font-clock text-lg text-[var(--gold-bright)]">${TimerModule.formatTime(rec.finalWhiteMs || 0)}</div>
-              <div class="text-[11px] text-[var(--text-secondary)]">${rec.whiteMoves || 0} moves &bull; ${rec.illegalMoves ? rec.illegalMoves.white : 0}/2 illegal</div>
+              <div class="text-[11px] text-[var(--text-muted)]">${this.escapeHtml(rec.whiteName)} (White)</div>
+              <div class="text-[11px] text-emerald-300 font-semibold mt-0.5">Time Taken: <span class="font-clock">${this.formatDuration(Math.round((typeof rec.whiteTimeTakenMs === "number" ? rec.whiteTimeTakenMs : Math.max(0, (rec.whiteInitialMs || 0) - (rec.finalWhiteMs || 0))) / 1000))}</span></div>
+              <div class="text-[11px] text-[var(--text-secondary)]">Clock Left: <span class="font-clock text-[var(--gold-bright)]">${TimerModule.formatTime(rec.finalWhiteMs || 0)}</span></div>
+              <div class="text-[10px] text-[var(--text-muted)] mt-0.5">${rec.whiteMoves || 0} moves &bull; ${rec.illegalMoves ? rec.illegalMoves.white : 0}/${rec.illegalLimit || 2} illegal</div>
             </div>
             <div class="rounded-xl bg-[var(--bg-base)]/80 border border-[var(--border-subtle)] p-3">
-              <div class="text-[11px] text-[var(--text-muted)]">Final Black Clock</div>
-              <div class="font-clock text-lg text-[var(--gold-bright)]">${TimerModule.formatTime(rec.finalBlackMs || 0)}</div>
-              <div class="text-[11px] text-[var(--text-secondary)]">${rec.blackMoves || 0} moves &bull; ${rec.illegalMoves ? rec.illegalMoves.black : 0}/2 illegal</div>
+              <div class="text-[11px] text-[var(--text-muted)]">${this.escapeHtml(rec.blackName)} (Black)</div>
+              <div class="text-[11px] text-emerald-300 font-semibold mt-0.5">Time Taken: <span class="font-clock">${this.formatDuration(Math.round((typeof rec.blackTimeTakenMs === "number" ? rec.blackTimeTakenMs : Math.max(0, (rec.blackInitialMs || 0) - (rec.finalBlackMs || 0))) / 1000))}</span></div>
+              <div class="text-[11px] text-[var(--text-secondary)]">Clock Left: <span class="font-clock text-[var(--gold-bright)]">${TimerModule.formatTime(rec.finalBlackMs || 0)}</span></div>
+              <div class="text-[10px] text-[var(--text-muted)] mt-0.5">${rec.blackMoves || 0} moves &bull; ${rec.illegalMoves ? rec.illegalMoves.black : 0}/${rec.illegalLimit || 2} illegal</div>
             </div>
           </div>
           <div class="rounded-xl bg-[var(--bg-base)]/80 border border-[var(--border-subtle)] p-3.5 grid grid-cols-2 gap-2 text-xs">
@@ -5621,11 +5848,14 @@
 
         document.getElementById("resWhiteName").textContent = st.whiteName;
         document.getElementById("resWhiteTime").textContent = TimerModule.formatTime(st.whiteMs);
-        document.getElementById("resWhiteMeta").textContent = st.whiteMoves + " moves • " + st.illegalMoves.white + "/2 illegal";
+        const illLim = st.illegalLimit || 2;
+        const wTakenSec = Math.round((typeof st.whiteTimeTakenMs === "number" ? st.whiteTimeTakenMs : Math.max(0, (st.whiteInitialMs || 0) - (st.whiteMs || 0))) / 1000);
+        const bTakenSec = Math.round((typeof st.blackTimeTakenMs === "number" ? st.blackTimeTakenMs : Math.max(0, (st.blackInitialMs || 0) - (st.blackMs || 0))) / 1000);
+        document.getElementById("resWhiteMeta").textContent = "Taken " + this.formatDuration(wTakenSec) + " • " + st.whiteMoves + " moves • " + st.illegalMoves.white + "/" + illLim + " illegal";
 
         document.getElementById("resBlackName").textContent = st.blackName;
         document.getElementById("resBlackTime").textContent = TimerModule.formatTime(st.blackMs);
-        document.getElementById("resBlackMeta").textContent = st.blackMoves + " moves • " + st.illegalMoves.black + "/2 illegal";
+        document.getElementById("resBlackMeta").textContent = "Taken " + this.formatDuration(bTakenSec) + " • " + st.blackMoves + " moves • " + st.illegalMoves.black + "/" + illLim + " illegal";
 
         document.getElementById("resSummaryRow").innerHTML = `
           <span>Control: <strong class="text-[var(--ivory)] font-clock">${this.escapeHtml(st.controlLabel)}</strong></span>
@@ -8091,7 +8321,7 @@
       }
 
       // ---- 2B. Safe Update Service Worker + One-Time "What's New" Popup ----
-      const APP_VERSION = "v18";
+      const APP_VERSION = "v19";
       const LAST_SEEN_KEY = "shelby_chessclock_last_seen_version";
       const whatsNewModal = document.getElementById("whatsNewModal");
       const closeWhatsNewBtn = document.getElementById("closeWhatsNewBtn");
@@ -8169,6 +8399,445 @@
           }).catch(() => {});
         }
       } catch (e) {}
+
+      // ---- 2C. Illegal Move Limit (2 or 3) Sync ----
+      const syncIllegalLimitUI = () => {
+        const lim = (SettingsModule.data && SettingsModule.data.illegalMoveLimit === 3) ? 3 : 2;
+        [["settingsIllegalLimit2", 2], ["settingsIllegalLimit3", 3], ["customIllegalLimit2", 2], ["customIllegalLimit3", 3]].forEach(([id, v]) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle("btn-gold", lim === v);
+        });
+      };
+      [["settingsIllegalLimit2", 2], ["settingsIllegalLimit3", 3], ["customIllegalLimit2", 2], ["customIllegalLimit3", 3]].forEach(([id, v]) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("click", () => {
+            SettingsModule.data.illegalMoveLimit = v;
+            SettingsModule.save();
+            SoundModule.play("buttonClick");
+            syncIllegalLimitUI();
+            UIModule.showBanner("Illegal Move Limit", "Set to " + v + " illegal moves for new games.", "gold");
+          });
+        }
+      });
+      syncIllegalLimitUI();
+
+      // ---- 2D. Cross-Phone Hand-Off (#resume=...) & Shared Result Saving (#import-result=...) ----
+      const encodeSharePayload = (obj) => {
+        const json = JSON.stringify(obj);
+        const bytes = new TextEncoder().encode(json);
+        let bin = "";
+        bytes.forEach(b => { bin += String.fromCharCode(b); });
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      };
+      const decodeSharePayload = (b64url) => {
+        const pad = "=".repeat((4 - (b64url.length % 4)) % 4);
+        const bin = atob(b64url.replace(/-/g, "+").replace(/_/g, "/") + pad);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      };
+      const getBaseShareUrl = () => {
+        if (window.location.protocol === "https:" && window.location.origin !== "null") {
+          return window.location.origin + window.location.pathname;
+        }
+        return "https://aryashelby09.github.io/shelby-chessclock/";
+      };
+
+      const shareModal = document.getElementById("shareGameModal");
+      const shareOut = document.getElementById("shareLinkOutput");
+      const openShareModal = (title, sub, url) => {
+        document.getElementById("shareModalTitle").textContent = title;
+        document.getElementById("shareModalSub").textContent = sub;
+        shareOut.value = url;
+        shareModal.classList.add("open");
+      };
+      const closeShareModal = () => shareModal.classList.remove("open");
+      document.getElementById("closeShareModalBtn").addEventListener("click", closeShareModal);
+      shareModal.addEventListener("click", (e) => { if (e.target === shareModal) closeShareModal(); });
+
+      const copyTextSafe = async (txt) => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(txt);
+            return true;
+          }
+        } catch (e) {}
+        try {
+          shareOut.focus();
+          shareOut.select();
+          document.execCommand("copy");
+          return true;
+        } catch (e) { return false; }
+      };
+
+      document.getElementById("shareCopyLinkBtn").addEventListener("click", async () => {
+        const ok = await copyTextSafe(shareOut.value);
+        UIModule.showBanner(ok ? "Link Copied" : "Select & Copy", ok ? "Paste into WhatsApp or another phone's browser." : "Tap the box and copy the link.", "gold");
+      });
+      document.getElementById("shareNativeBtn").addEventListener("click", async () => {
+        const url = shareOut.value;
+        const title = document.getElementById("shareModalTitle").textContent;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: "Shelby ChessClock — " + title, text: title, url });
+            return;
+          } catch (e) {}
+        }
+        await copyTextSafe(url);
+        UIModule.showBanner("Link Copied", "Paste into WhatsApp or Telegram to send to the other phone.", "gold");
+      });
+
+      // Live Clock Hand-Off Button
+      document.getElementById("clockShareGameBtn").addEventListener("click", () => {
+        const st = TimerModule.state;
+        if (!st || st.status === "finished") {
+          UIModule.showBanner("No Active Match", "Start a clock match first to share it to another phone.", "amber");
+          return;
+        }
+        if (st.status === "running") TimerModule.pauseMatch();
+        const snap = {
+          v: 1,
+          c: st.controlLabel,
+          wi: st.whiteInitialMs,
+          bi: st.blackInitialMs,
+          w: Math.round(st.whiteMs),
+          b: Math.round(st.blackMs),
+          wt: Math.round(st.whiteTimeTakenMs || 0),
+          bt: Math.round(st.blackTimeTakenMs || 0),
+          inc: st.incrementSec || 0,
+          a: st.activePlayer,
+          wn: st.whiteName,
+          bn: st.blackName,
+          wm: st.whiteMoves || 0,
+          bm: st.blackMoves || 0,
+          il: st.illegalLimit || 2,
+          iw: (st.illegalMoves && st.illegalMoves.white) || 0,
+          ib: (st.illegalMoves && st.illegalMoves.black) || 0,
+          se: st.gameStartedEpoch || Date.now()
+        };
+        const link = getBaseShareUrl() + "#resume=" + encodeSharePayload(snap);
+        openShareModal("Continue on Another Phone", "Clock paused safely. Open this link on the second phone to resume with exact times.", link);
+      });
+
+      // Share Finished Result Back to Original Phone (from Result Modal & History Detail)
+      const buildResultShareUrl = (rec) => {
+        const compact = {
+          v: 1,
+          id: rec.id,
+          si: rec.startedIso || null,
+          di: rec.dateIso,
+          wn: rec.whiteName,
+          bn: rec.blackName,
+          c: rec.controlLabel,
+          inc: rec.incrementSec || 0,
+          wi: rec.whiteInitialMs || 0,
+          bi: rec.blackInitialMs || 0,
+          fw: rec.finalWhiteMs || 0,
+          fb: rec.finalBlackMs || 0,
+          wt: typeof rec.whiteTimeTakenMs === "number" ? rec.whiteTimeTakenMs : Math.max(0, (rec.whiteInitialMs || 0) - (rec.finalWhiteMs || 0)),
+          bt: typeof rec.blackTimeTakenMs === "number" ? rec.blackTimeTakenMs : Math.max(0, (rec.blackInitialMs || 0) - (rec.finalBlackMs || 0)),
+          wm: rec.whiteMoves || 0,
+          bm: rec.blackMoves || 0,
+          tm: rec.totalMoves || 0,
+          il: rec.illegalLimit || 2,
+          iw: rec.illegalMoves ? rec.illegalMoves.white : 0,
+          ib: rec.illegalMoves ? rec.illegalMoves.black : 0,
+          ws: rec.winnerSide,
+          wname: rec.winnerName,
+          res: rec.result,
+          rsn: rec.reason,
+          dur: rec.durationSec || 0,
+          note: rec.note || ""
+        };
+        return getBaseShareUrl() + "#import-result=" + encodeSharePayload(compact);
+      };
+
+      document.getElementById("resultShareBackBtn").addEventListener("click", () => {
+        const rec = TimerModule.lastFinishedEntry || (HistoryModule.records && HistoryModule.records[0]);
+        if (!rec) return;
+        const link = buildResultShareUrl(rec);
+        openShareModal("Share Match Result Card", "Open this link on your phone to save " + rec.whiteName + " vs " + rec.blackName + " (" + rec.result + ") directly into History.", link);
+      });
+
+      document.getElementById("historyDetailShareBtn").addEventListener("click", () => {
+        const rec = HistoryModule.getById(UIModule.activeDetailRecId);
+        if (!rec) return;
+        const link = buildResultShareUrl(rec);
+        openShareModal("Share Match Score Card", "Send this link to save " + rec.whiteName + " vs " + rec.blackName + " (" + rec.result + ") on another phone.", link);
+      });
+
+      // Import / Resume Handler (works from URL hash OR manual paste modal)
+      const processSharedInput = (rawText) => {
+        const txt = String(rawText || "").trim();
+        if (!txt) return false;
+        try {
+          if (txt.includes("#resume=")) {
+            const payload = decodeSharePayload(txt.split("#resume=")[1].split(/[&\s]/)[0]);
+            const st = TimerModule.createFreshState({
+              controlLabel: payload.c || "Shared",
+              whiteMs: payload.wi || payload.w || 600000,
+              blackMs: payload.bi || payload.b || 600000,
+              incrementSec: payload.inc || 0,
+              startingPlayer: payload.a || "white",
+              whiteName: payload.wn || "White",
+              blackName: payload.bn || "Black",
+              illegalLimit: payload.il || 2
+            });
+            st.status = "paused";
+            st.whiteMs = typeof payload.w === "number" ? payload.w : st.whiteInitialMs;
+            st.blackMs = typeof payload.b === "number" ? payload.b : st.blackInitialMs;
+            st.whiteTimeTakenMs = payload.wt || 0;
+            st.blackTimeTakenMs = payload.bt || 0;
+            st.activePlayer = payload.a || "white";
+            st.whiteMoves = payload.wm || 0;
+            st.blackMoves = payload.bm || 0;
+            st.totalMoves = st.whiteMoves + st.blackMoves;
+            st.illegalMoves = { white: payload.iw || 0, black: payload.ib || 0 };
+            st.gameStartedEpoch = payload.se || Date.now();
+            TimerModule.state = st;
+            TimerModule.persistState();
+            UIModule.showScreen("clock");
+            UIModule.renderClockState(st);
+            UIModule.showBanner("Shared Match Loaded", st.whiteName + " vs " + st.blackName + " ready — tap Start to continue!", "gold");
+            return true;
+          }
+          if (txt.includes("#import-result=")) {
+            const p = decodeSharePayload(txt.split("#import-result=")[1].split(/[&\s]/)[0]);
+            if (HistoryModule.getById(p.id)) {
+              UIModule.showScreen("history");
+              UIModule.showBanner("Already Saved", "This match is already in your History.", "gold");
+              return true;
+            }
+            const entry = {
+              id: p.id || ("g_" + Date.now()),
+              startedIso: p.si || null,
+              dateIso: p.di || new Date().toISOString(),
+              whiteName: p.wn || "White",
+              blackName: p.bn || "Black",
+              controlLabel: p.c || "Shared",
+              incrementSec: p.inc || 0,
+              whiteInitialMs: p.wi || 0,
+              blackInitialMs: p.bi || 0,
+              finalWhiteMs: p.fw || 0,
+              finalBlackMs: p.fb || 0,
+              whiteTimeTakenMs: p.wt || 0,
+              blackTimeTakenMs: p.bt || 0,
+              whiteMoves: p.wm || 0,
+              blackMoves: p.bm || 0,
+              totalMoves: p.tm || 0,
+              illegalLimit: p.il || 2,
+              illegalMoves: { white: p.iw || 0, black: p.ib || 0 },
+              penalties: [],
+              winnerSide: p.ws || "draw",
+              winnerName: p.wname || "Draw",
+              result: p.res || "½ - ½",
+              reason: p.rsn || "Completed",
+              durationSec: p.dur || 0,
+              note: p.note || ""
+            };
+            HistoryModule.add(entry);
+            UIModule.renderHistory();
+            UIModule.showScreen("history");
+            UIModule.showBanner("Shared Match Saved", entry.whiteName + " vs " + entry.blackName + " (" + entry.result + ") added to your phone!", "gold");
+            return true;
+          }
+          // JSON batch import
+          const parsed = JSON.parse(txt);
+          const arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.records) ? parsed.records : null);
+          if (arr) {
+            let added = 0;
+            arr.forEach(r => {
+              if (r && r.id && !HistoryModule.getById(r.id)) {
+                HistoryModule.records.push(r);
+                added++;
+              }
+            });
+            if (added > 0) {
+              HistoryModule.records.sort((a, b) => new Date(b.dateIso).getTime() - new Date(a.dateIso).getTime());
+              StorageModule.set(StorageModule.KEYS.HISTORY, HistoryModule.records);
+              UIModule.renderHistory();
+            }
+            UIModule.showBanner("Import Complete", added + " new match(es) merged into History.", "gold");
+            return true;
+          }
+        } catch (e) {}
+        return false;
+      };
+
+      const importModal = document.getElementById("importSharedModal");
+      const importInput = document.getElementById("importSharedInput");
+      const closeImportModal = () => importModal.classList.remove("open");
+      document.getElementById("historyImportSharedBtn").addEventListener("click", () => {
+        importInput.value = "";
+        importModal.classList.add("open");
+      });
+      document.getElementById("closeImportSharedBtn").addEventListener("click", closeImportModal);
+      document.getElementById("cancelImportSharedBtn").addEventListener("click", closeImportModal);
+      importModal.addEventListener("click", (e) => { if (e.target === importModal) closeImportModal(); });
+      document.getElementById("applyImportSharedBtn").addEventListener("click", () => {
+        if (processSharedInput(importInput.value)) {
+          closeImportModal();
+        } else {
+          UIModule.showBanner("Invalid Code", "Paste a valid Shelby #resume= link, #import-result= link, or JSON export.", "amber");
+        }
+      });
+
+      // Auto-check URL hash on boot for incoming #resume= or #import-result=
+      if (window.location.hash && (window.location.hash.includes("#resume=") || window.location.hash.includes("#import-result="))) {
+        const ok = processSharedInput(window.location.hash);
+        if (ok) {
+          try { window.history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) {}
+        }
+      }
+
+      // ---- 2E. Admin Key Vault & Optional Free Cloud Sync ----
+      const ADMIN_KEY_STORAGE = "shelby_admin_key_v1";
+      const ADMIN_CLOUD_STORAGE = "shelby_admin_cloud_url_v1";
+      const AdminCloudModule = {
+        getCloudUrl() {
+          return StorageModule.get(ADMIN_CLOUD_STORAGE, "") || "";
+        },
+        async pushResultSilently(entry) {
+          const url = this.getCloudUrl();
+          if (!url || !url.startsWith("https://")) return;
+          try {
+            await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(entry)
+            });
+          } catch (e) {}
+        },
+        async pullAll() {
+          const url = this.getCloudUrl();
+          if (!url || !url.startsWith("https://")) return { ok: false, msg: "Save a valid https:// Firebase URL first." };
+          try {
+            const res = await fetch(url);
+            if (!res.ok) return { ok: false, msg: "Cloud server returned HTTP " + res.status };
+            const data = await res.json();
+            const list = Array.isArray(data) ? data : (data && typeof data === "object" ? Object.values(data) : []);
+            let added = 0;
+            list.forEach(r => {
+              if (r && r.id && !HistoryModule.getById(r.id)) {
+                HistoryModule.records.push(r);
+                added++;
+              }
+            });
+            if (added > 0) {
+              HistoryModule.records.sort((a, b) => new Date(b.dateIso).getTime() - new Date(a.dateIso).getTime());
+              StorageModule.set(StorageModule.KEYS.HISTORY, HistoryModule.records);
+              UIModule.renderHistory();
+            }
+            return { ok: true, msg: "Synced " + list.length + " cloud records (" + added + " new)." };
+          } catch (e) {
+            return { ok: false, msg: "Could not reach Cloud Sync URL. Check URL & CORS/rules." };
+          }
+        }
+      };
+      window.AdminCloudModule = AdminCloudModule;
+
+      const adminModal = document.getElementById("adminVaultModal");
+      const adminLocked = document.getElementById("adminVaultLocked");
+      const adminUnlocked = document.getElementById("adminVaultUnlocked");
+      const adminKeyInput = document.getElementById("adminKeyInput");
+      const adminKeyErr = document.getElementById("adminKeyError");
+      const adminSearch = document.getElementById("adminSearchInput");
+      const adminResultsBox = document.getElementById("adminResultsContainer");
+      let adminIsUnlocked = false;
+
+      const renderAdminCards = () => {
+        const q = (adminSearch.value || "").trim().toLowerCase();
+        const recs = (HistoryModule.records || []).filter(r => !q || (r.whiteName || "").toLowerCase().includes(q) || (r.blackName || "").toLowerCase().includes(q));
+        if (!recs.length) {
+          adminResultsBox.innerHTML = `<div class="text-xs text-[var(--text-muted)] text-center py-6">No matching player result cards yet.</div>`;
+          return;
+        }
+        adminResultsBox.innerHTML = recs.map(r => {
+          const wt = UIModule.formatDuration(Math.round((typeof r.whiteTimeTakenMs === "number" ? r.whiteTimeTakenMs : Math.max(0, (r.whiteInitialMs || 0) - (r.finalWhiteMs || 0))) / 1000));
+          const bt = UIModule.formatDuration(Math.round((typeof r.blackTimeTakenMs === "number" ? r.blackTimeTakenMs : Math.max(0, (r.blackInitialMs || 0) - (r.finalBlackMs || 0))) / 1000));
+          return `
+            <div class="rounded-xl bg-[var(--bg-base)]/85 border border-[var(--border-subtle)] p-3 flex flex-col gap-1 text-xs">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-semibold text-[var(--ivory)]">${UIModule.escapeHtml(r.whiteName)} vs ${UIModule.escapeHtml(r.blackName)}</span>
+                <span class="px-2 py-0.5 rounded bg-[var(--gold)]/15 border border-[var(--gold)]/40 font-clock text-[var(--gold-bright)] font-semibold">${UIModule.escapeHtml(r.result)}</span>
+              </div>
+              <div class="text-[11px] text-[var(--text-secondary)] flex items-center gap-2.5 flex-wrap">
+                <span>${UIModule.escapeHtml(r.controlLabel)}</span>
+                <span>&bull; ${UIModule.escapeHtml(r.reason)}</span>
+                <span class="text-emerald-300">&bull; Taken: W ${wt} / B ${bt}</span>
+                <span>&bull; ${UIModule.escapeHtml(UIModule.formatHistoryTimeRange(r))}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      };
+
+      document.getElementById("openAdminVaultBtn").addEventListener("click", () => {
+        adminKeyErr.classList.add("hidden");
+        adminKeyInput.value = "";
+        document.getElementById("adminCloudUrlInput").value = AdminCloudModule.getCloudUrl();
+        adminLocked.classList.toggle("hidden", adminIsUnlocked);
+        adminUnlocked.classList.toggle("hidden", !adminIsUnlocked);
+        adminUnlocked.classList.toggle("flex", adminIsUnlocked);
+        if (adminIsUnlocked) renderAdminCards();
+        adminModal.classList.add("open");
+      });
+      document.getElementById("closeAdminVaultBtn").addEventListener("click", () => adminModal.classList.remove("open"));
+      adminModal.addEventListener("click", (e) => { if (e.target === adminModal) adminModal.classList.remove("open"); });
+
+      const tryAdminUnlock = () => {
+        const expected = StorageModule.get(ADMIN_KEY_STORAGE, "SHELBY-ADMIN") || "SHELBY-ADMIN";
+        if (adminKeyInput.value.trim() === expected) {
+          adminIsUnlocked = true;
+          adminKeyErr.classList.add("hidden");
+          adminLocked.classList.add("hidden");
+          adminUnlocked.classList.remove("hidden");
+          adminUnlocked.classList.add("flex");
+          renderAdminCards();
+        } else {
+          adminKeyErr.classList.remove("hidden");
+        }
+      };
+      document.getElementById("adminUnlockBtn").addEventListener("click", tryAdminUnlock);
+      adminKeyInput.addEventListener("keydown", (e) => { if (e.key === "Enter") tryAdminUnlock(); });
+      adminSearch.addEventListener("input", renderAdminCards);
+      document.getElementById("adminLockBtn").addEventListener("click", () => {
+        adminIsUnlocked = false;
+        adminUnlocked.classList.add("hidden");
+        adminUnlocked.classList.remove("flex");
+        adminLocked.classList.remove("hidden");
+        adminKeyInput.value = "";
+      });
+      document.getElementById("adminExportJsonBtn").addEventListener("click", async () => {
+        const payload = JSON.stringify({ exportedAt: new Date().toISOString(), records: HistoryModule.records }, null, 2);
+        await copyTextSafe(payload);
+        UIModule.showBanner("All Results Copied", "Copied " + HistoryModule.records.length + " match records as JSON.", "gold");
+      });
+      document.getElementById("adminSaveCloudBtn").addEventListener("click", () => {
+        const val = document.getElementById("adminCloudUrlInput").value.trim();
+        if (val && !val.startsWith("https://")) {
+          UIModule.showBanner("Invalid URL", "Cloud Sync URL must start with https://", "amber");
+          return;
+        }
+        StorageModule.set(ADMIN_CLOUD_STORAGE, val);
+        UIModule.showBanner("Cloud URL Saved", val ? "New finished matches will auto-sync to your Firebase URL." : "Cloud Sync disabled.", "gold");
+      });
+      document.getElementById("adminCloudSyncBtn").addEventListener("click", async () => {
+        const out = await AdminCloudModule.pullAll();
+        renderAdminCards();
+        UIModule.showBanner(out.ok ? "Cloud Synced" : "Sync Notice", out.msg, out.ok ? "gold" : "amber");
+      });
+      document.getElementById("adminUpdateKeyBtn").addEventListener("click", () => {
+        const nk = document.getElementById("adminNewKeyInput").value.trim();
+        if (nk.length < 4) {
+          UIModule.showBanner("Key Too Short", "Admin Key must be at least 4 characters.", "amber");
+          return;
+        }
+        StorageModule.set(ADMIN_KEY_STORAGE, nk);
+        document.getElementById("adminNewKeyInput").value = "";
+        UIModule.showBanner("Admin Key Updated", "Your new Admin Key is active.", "gold");
+      });
 
       // ---- 3. Basic Client-Side Inspect Deterrence ----
       document.addEventListener("contextmenu", (e) => {

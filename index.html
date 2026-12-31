@@ -5106,28 +5106,40 @@
           });
         });
         document.getElementById("whiteQuickResignBtn").addEventListener("click", (e) => {
+          e.preventDefault();
           e.stopPropagation();
           const st = TimerModule.state;
           if (!st || st.status === "finished") return;
+          const wasRunning = st.status === "running";
+          if (wasRunning) TimerModule.pauseMatch();
           SoundModule.play("buttonClick");
           this.openConfirm({
             title: "White Resigns?",
             message: st.whiteName + " (White) resigns. " + st.blackName + " (Black) wins.",
             confirmText: "Confirm Resign",
             danger: true,
+            onCancel: () => {
+              if (wasRunning && TimerModule.state && TimerModule.state.status === "paused") TimerModule.resumeMatch();
+            },
             onConfirm: () => TimerModule.concludeGame("black", "Resignation", "0–1")
           });
         });
         document.getElementById("blackQuickResignBtn").addEventListener("click", (e) => {
+          e.preventDefault();
           e.stopPropagation();
           const st = TimerModule.state;
           if (!st || st.status === "finished") return;
+          const wasRunning = st.status === "running";
+          if (wasRunning) TimerModule.pauseMatch();
           SoundModule.play("buttonClick");
           this.openConfirm({
             title: "Black Resigns?",
             message: st.blackName + " (Black) resigns. " + st.whiteName + " (White) wins.",
             confirmText: "Confirm Resign",
             danger: true,
+            onCancel: () => {
+              if (wasRunning && TimerModule.state && TimerModule.state.status === "paused") TimerModule.resumeMatch();
+            },
             onConfirm: () => TimerModule.concludeGame("white", "Resignation", "1–0")
           });
         });
@@ -5160,12 +5172,16 @@
           this.showBanner("Draw Declined", name + " declined the draw offer. Play continues.", "gold");
         };
 
-        document.getElementById("whiteQuickDrawBtn").addEventListener("click", (e) => { e.stopPropagation(); offerDraw("white"); });
-        document.getElementById("blackQuickDrawBtn").addEventListener("click", (e) => { e.stopPropagation(); offerDraw("black"); });
-        document.getElementById("whiteAcceptDrawBtn").addEventListener("click", (e) => { e.stopPropagation(); acceptDraw(); });
-        document.getElementById("whiteDeclineDrawBtn").addEventListener("click", (e) => { e.stopPropagation(); declineDraw("white"); });
-        document.getElementById("blackAcceptDrawBtn").addEventListener("click", (e) => { e.stopPropagation(); acceptDraw(); });
-        document.getElementById("blackDeclineDrawBtn").addEventListener("click", (e) => { e.stopPropagation(); declineDraw("black"); });
+        ["whiteAcceptDrawBtn", "whiteDeclineDrawBtn", "blackAcceptDrawBtn", "blackDeclineDrawBtn"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener("pointerdown", (e) => { e.stopPropagation(); });
+        });
+        document.getElementById("whiteQuickDrawBtn").addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); offerDraw("white"); });
+        document.getElementById("blackQuickDrawBtn").addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); offerDraw("black"); });
+        document.getElementById("whiteAcceptDrawBtn").addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); acceptDraw(); });
+        document.getElementById("whiteDeclineDrawBtn").addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); declineDraw("white"); });
+        document.getElementById("blackAcceptDrawBtn").addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); acceptDraw(); });
+        document.getElementById("blackDeclineDrawBtn").addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); declineDraw("black"); });
 
 
 
@@ -8721,6 +8737,10 @@
         const openModals = document.querySelectorAll(".modal-backdrop.open");
         if (!openModals.length) return;
         const top = openModals[openModals.length - 1];
+        if (top.id === "confirmModal") {
+          UIModule.closeConfirm(true);
+          return;
+        }
         top.classList.remove("open");
         if (top.id === "whatsNewModal") {
           try { window.localStorage.setItem("shelby_chessclock_last_seen_version", "v24"); } catch (err) {}
